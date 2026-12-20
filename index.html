@@ -1063,5 +1063,55 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
 theme();draw(true);resched();
 if(corruptLoad)toast('Сақталған дерек оқылмады, жаңадан басталды');
 </script>
+<script>
+(function () {
+  let lastBackTime = 0;
+
+  function showExitHint() {
+    let hint = document.getElementById('back-exit-hint');
+    if (!hint) {
+      hint = document.createElement('div');
+      hint.id = 'back-exit-hint';
+      hint.textContent = 'Шығу үшін тағы бір рет артқа сырғытыңыз';
+      hint.style.cssText =
+        'position:fixed;left:50%;bottom:32px;transform:translateX(-50%);' +
+        'background:rgba(0,0,0,0.82);color:#fff;padding:10px 18px;' +
+        'border-radius:999px;font-size:14px;z-index:99999;' +
+        'pointer-events:none;white-space:nowrap;transition:opacity 0.2s;';
+      document.body.appendChild(hint);
+    }
+    hint.style.opacity = '1';
+    clearTimeout(hint._timer);
+    hint._timer = setTimeout(function () { hint.style.opacity = '0'; }, 1800);
+  }
+
+  function initBackButton() {
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (!capApp || typeof capApp.addListener !== 'function') return;
+
+    capApp.addListener('backButton', function (event) {
+      // 1) Егер браузер тарихында алдыңғы бет болса — соған қайтады
+      if (event && event.canGoBack) {
+        window.history.back();
+        return;
+      }
+      // 2) Басты экранда: бір рет сырғытса ескерту шығады, 2 секунд ішінде қайталаса жабылады
+      const now = Date.now();
+      if (now - lastBackTime < 2000) {
+        capApp.exitApp();
+      } else {
+        lastBackTime = now;
+        showExitHint();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBackButton);
+  } else {
+    initBackButton();
+  }
+})();
+</script>
 </body>
 </html>
