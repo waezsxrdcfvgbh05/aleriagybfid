@@ -1,0 +1,46 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Кодты жүктеу
+        uses: actions/checkout@v7
+
+      - name: Node.js 24 орнату
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Java 21 орнату
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Capacitor баптау және Android жобасын құру
+        run: |
+          mkdir -p www
+          cp index.html www/
+          test -f package.json || npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          test -d android || npx cap add android
+          npx cap sync android
+
+      - name: Debug APK жинау
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK файлын жүктеуге шығару
+        uses: actions/upload-artifact@v7
+        with:
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          archive: false
