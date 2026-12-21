@@ -4,7 +4,1838 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color"<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffecd9">
+<title>Әдет трекері</title>
+<script>
+(function(){
+  try{
+    var s=JSON.parse(localStorage.getItem('adet')||'null');
+    var t=s&&s.theme||'auto';
+    var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+    document.documentElement.dataset.t=d?'dark':'light';
+    var m=document.querySelector('meta[name=theme-color]');
+    if(m)m.content=d?'#221b21':'#ffecd9';
+  }catch(e){
+    var d2=matchMedia('(prefers-color-scheme:dark)').matches;
+    document.documentElement.dataset.t=d2?'dark':'light';
+  }
+})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fcf5ee;--cd:#fffaf5;--cw:#fff;--tx:#321f1b;--mu:#755c54;
+  --ln:#933f1b20;--ac:#f67231;--ac2:#ffb660;--at:#ad400a;
+  --dg:#b3271f;--cf-fill:#ffa461;--cf-tx:#3a2419;
+  --glass:rgba(255,255,255,.58);--solid:rgba(255,251,246,.93);
+  --edge:#fffd;--glint:#fff;--wash:#fff6;--tint:#fa732e1c;
+  --shadow:0 6px 20px -6px #8f3a181c,0 2px 5px #89350707;
+  --depth:0 10px 34px -7px #75351430,0 2px 6px #8935070a;
+  --sunset:linear-gradient(150deg,#ff9650,#f46a26 54%,#e65414);
+  --ember:linear-gradient(125deg,#d95614,#ba3a08);
+  --ease:cubic-bezier(.22,.82,.24,1);--spring:cubic-bezier(.2,.92,.27,1.12);
+  --pad:clamp(14px,4.6vw,24px);
+}
+[data-t=dark]{
+  color-scheme:dark;
+  --bg:#19151b;--cd:#2d2529;--cw:#44373a;--tx:#fff7ec;--mu:#cdc0bd;
+  --ln:#ffdecc25;--ac:#ff8d49;--ac2:#ffbf79;--at:#ffac70;
+  --dg:#bb372e;--cf-fill:#9b441e;--cf-tx:#fff7f2;
+  --glass:rgba(65,51,53,.52);--solid:rgba(45,36,40,.94);
+  --edge:#ffe9de24;--glint:#fff0e225;--wash:#fff1e509;--tint:#ff934526;
+  --shadow:0 8px 24px -8px #0e070936;--depth:0 12px 32px #0b05084d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{background:var(--bg);scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+body{
+  margin:0;min-height:100vh;color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.012em;font-variant-numeric:tabular-nums;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 85% 48% at 100% 0%,#ffc39f,transparent 85%),
+    radial-gradient(ellipse 76% 57% at -8% 28%,#ffe5ad,transparent 83%),
+    radial-gradient(ellipse 62% 50% at 98% 98%,#ffd3c6,transparent 86%),
+    linear-gradient(155deg,#ffecd9,#fcf7f2 68%,#fcead8);
+}
+[data-t=dark] body::before{
+  background:radial-gradient(ellipse 88% 53% at 100% -8%,#753725,transparent 86%),
+    radial-gradient(ellipse 88% 44% at 0 23%,#442c31,transparent 82%),
+    radial-gradient(ellipse 76% 40% at 84% 105%,#462529,transparent 88%),var(--bg);
+}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;user-select:none}
+:focus-visible{outline:3px solid var(--at);outline-offset:3px}
+main{padding:calc(env(safe-area-inset-top,0px) + 24px) var(--pad) calc(env(safe-area-inset-bottom,0px) + 108px);max-width:600px;margin:auto}
+h1,h2,p{margin:0}
+h1{font-size:31px;font-weight:730;line-height:1.12;letter-spacing:-.04em;margin:6px 0 22px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.025em}
+h2.sec{margin:24px 0 12px}
+.r,.hd,.line,.acts,.tr,.hb,.meta,.quick,.entry,.summary,.badge,.add,.starter,.when{display:flex;align-items:center}
+.r,.hd,.line,.tr,.hb{gap:12px}
+.f{flex:1;min-width:0}
+.si{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.nm{font-weight:620;font-size:16px;overflow-wrap:anywhere;letter-spacing:-.018em}
+.sb,.meta{font-size:13px;color:var(--mu);line-height:1.45;margin-top:4px;overflow-wrap:anywhere}
+.c,.round,.wk,.tabs,.add,nav,.starter{
+  border:1px solid var(--edge);
+  background:linear-gradient(140deg,var(--wash),transparent 60%),var(--glass);
+  box-shadow:inset 0 1px 1px var(--glint),inset 0 -1px 1px var(--wash),var(--shadow);
+}
+.c{padding:18px;border-radius:24px;margin:0 0 13px}
+.c.off{opacity:.65}
+.tr,.hd{justify-content:space-between;margin:0 0 18px}
+.tr h1,.hd h1{margin:0}
+.hd{gap:8px}
+.quick,.when{gap:8px}
+.when{color:var(--mu);gap:4px;margin-top:4px;font-size:13px;font-weight:520;min-height:21px}
+.when .si{width:15px;height:15px;stroke-width:2.2}
+.round,.ic,.ck,.badge,.close{display:grid;place-items:center;border-radius:50%;flex:none}
+.round{width:44px;height:44px}
+.round.hot,.ck.ok{
+  color:#fff;background:var(--sunset);border:1px solid #ffffff63;
+  box-shadow:inset 0 1px 2px #fffb,0 5px 14px -3px #de591f65;
+}
+.round.hot .si{width:26px;height:26px;stroke-width:2.2}
+.wk{
+  display:grid;position:relative;isolation:isolate;grid-template-columns:repeat(7,minmax(0,1fr));
+  padding:5px;border-radius:24px;margin-bottom:14px;background-color:var(--wash);
+}
+.wd{text-align:center;padding:8px 0 6px;color:var(--mu);font-weight:550;font-size:12px;border-radius:19px}
+.wd b{display:block;font-weight:660;color:var(--tx);font-size:17px;margin:2px 0 4px;line-height:1.25}
+.wd.td:not(.on) b{color:var(--at);text-decoration:underline;text-underline-offset:3px}
+.wk::before{background:linear-gradient(150deg,#f77e34,#cd4108 72%)}
+.wd.on,.wd.on b{color:#fff;text-shadow:0 1px 2px #7020062e}
+.wd::after{content:'';display:block;margin:auto;width:5px;height:5px;border-radius:50%;background:transparent}
+.wd.hf::after{box-shadow:inset 0 0 0 1px var(--at)}
+.wd.dn::after{background:var(--at)}
+.wd.on.hf::after{box-shadow:inset 0 0 0 1px #fff}
+.wd.on.dn::after{background:#fff}
+.wk::before,.tabs::before,nav::before{
+  content:'';z-index:-1;position:absolute;top:var(--inset,5px);bottom:var(--inset,5px);
+  left:var(--inset,5px);width:calc((100% - 2 * var(--inset,5px))/var(--count,7));
+  transform:translateX(calc(var(--sel,0) * 100%));border-radius:19px;
+  transition:transform .24s var(--ease);pointer-events:none;
+  box-shadow:inset 0 1px 2px #fffb,inset 0 -1px 1px #d1523040,0 3px 10px #db6a2750;
+  background:var(--sunset);
+}
+/* The sky, distant peaks and lake share a single palette in each theme. */
+.scene{
+  --sky:#ff975e;--haze:#ffe39f;--light:#fff9d3;--ridge:#f9986a;--slope:#e37850;
+  --shore:#b45039;--wood:#75362e;--near:#46242a;--lake:#ffba76;--ripple:#fff1aa;
+  position:relative;overflow:hidden;isolation:isolate;border-radius:28px;width:100%;min-width:0;min-height:142px;aspect-ratio:2.34;margin-bottom:19px;
+  box-shadow:0 10px 24px -8px #b542193f;background-color:var(--slope);
+  display:flex;align-items:flex-end;padding:18px;color:white;
+}
+[data-t=dark] .scene{
+  --sky:#312b58;--haze:#f59883;--light:#fff4cf;--ridge:#a36075;--slope:#754765;
+  --shore:#52345b;--wood:#392848;--near:#211c38;--lake:#995e80;--ripple:#ffd29a;
+  box-shadow:var(--depth);
+}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.scene::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 86% 80% at 23% 95%,#220a1dad,transparent 87%);z-index:-1}
+.scene::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 2px #fff9,inset 0 0 0 1px #fff3;pointer-events:none}
+.stars{opacity:0}
+[data-t=dark] .stars{opacity:1}
+[data-t=dark] .birds{opacity:0}
+.summary{gap:13px;text-shadow:0 1px 6px #20101750}
+.summary h2{font-size:20px;line-height:1.2}
+.summary p{font-weight:510;color:#fff9ef;margin-top:4px;font-size:14px}
+.badge{
+  width:66px;height:66px;color:white;border:1px solid #ffffff6e;background:linear-gradient(145deg,#fff4,#ffffff10);
+  box-shadow:inset 0 1px 2px #fff8,0 3px 12px #451e1844;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)
+}
+.badge circle:first-child{stroke:#ffffff47!important}
+.badge circle.rg-a{stroke:#fff!important}
+.badge text{font-size:12px;font-weight:700}
+.sectionTitle{margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
+.sectionTitle h2{font-size:20px}
+.jump{color:var(--at);font-size:14px;font-weight:600;padding:6px 0 6px 8px}
+.tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;
+  --count:3;--inset:4px;padding:4px;border-radius:24px;margin:0 0 13px;background-color:var(--wash);
+}
+.tabs::before{background:var(--cw);box-shadow:0 2px 8px #71290014,inset 0 1px 0 var(--glint)}
+.tabs button{text-align:center;font-size:14px;font-weight:550;color:var(--mu);border-radius:22px;min-height:36px}
+.tabs .on{color:var(--at);font-weight:690}
+.entry,.starter{width:100%;padding:13px;border-radius:23px;gap:10px;margin-bottom:11px;min-height:76px}
+.entry{display:block}
+.hb{flex:1;min-width:0;border-radius:16px;text-align:left}
+:where(.ic,.ch[data-a=emo]){--ink:#b24b17;--dye:#ff9749}
+[data-icon=bottle],[data-e=bottle]{--ink:#14689c;--dye:#53b5fd}
+[data-icon=book],[data-e=book],[data-icon=moon],[data-e=moon]{--ink:#6749ac;--dye:#9a7cff}
+[data-icon=leaf],[data-e=leaf],[data-icon=steps],[data-e=steps]{--ink:#257456;--dye:#60ce93}
+[data-icon=heart],[data-e=heart],[data-icon=apple],[data-e=apple]{--ink:#ba3f52;--dye:#ff7e93}
+.ic,.ch[data-a=emo]{
+  width:48px;height:48px;border-radius:17px;color:var(--ink);background:var(--tint);
+  background:linear-gradient(140deg,var(--wash),transparent),color-mix(in srgb,var(--dye) 24%,transparent);
+  box-shadow:inset 0 1px 1px var(--glint);overflow:hidden;
+}
+[data-t=dark] :is(.ic,.ch[data-a=emo]){color:color-mix(in srgb,var(--dye) 65%,white)}
+.ic .si{width:25px;height:25px}
+.meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;align-items:center;font-size:12px;line-height:1.35}
+.meta .si{width:14px;height:14px}
+.meta .fire{color:var(--ac);fill:var(--ac);stroke:none}
+.meta .time{display:inline-flex;align-items:center;gap:4px}
+.meta .time:not(:first-child){margin-left:4px}
+.acts{gap:12px;padding-right:3px}
+.ck{
+  width:34px;height:34px;position:relative;color:var(--at);
+  background:var(--wash);box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--mu) 43%,transparent)
+}
+.ck::after{content:'';position:absolute;inset:-5px}
+.ck.incr,.ck.mn2{color:var(--at);background:var(--tint);box-shadow:none}
+.ck.mn2{background:var(--wash);color:var(--mu);box-shadow:inset 0 0 0 1px var(--ln)}
+.ck .si{width:19px;height:19px;stroke-width:2.4}
+.ck.ok .si{stroke-width:2.8}
+.ck.dis{opacity:.42;cursor:default}
+.pb{height:6px;border-radius:5px;overflow:hidden;background:var(--ln);margin-top:12px}
+.pb i{display:block;height:100%;border-radius:inherit;transform-origin:left;background:linear-gradient(90deg,var(--ac2),var(--ac));transition:transform .26s var(--ease)}
+.dw{display:flex;flex-wrap:wrap;gap:3px;margin-top:9px}
+.dw i{font-style:normal;font-size:10px;padding:3px 4px;border-radius:6px;color:var(--mu)}
+.dw i.on{background:var(--tint);color:var(--at);font-weight:600}
+.add{
+  width:100%;justify-content:center;gap:8px;border-radius:20px;min-height:54px;margin:14px 0;
+  color:var(--at);font-weight:640;font-size:15px;
+}
+.add.primary{background:var(--ember);color:white;box-shadow:inset 0 1px 2px #fffb,0 7px 16px -6px #bf491458}
+.starter>.si{color:var(--at);margin:0 4px}
+.empty{text-align:center;padding:28px 16px}
+nav{
+  position:fixed;isolation:isolate;z-index:6;left:12px;right:12px;max-width:500px;
+  margin:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:6px;--inset:6px;--count:5;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:34px;background-color:var(--solid);
+  box-shadow:inset 0 1px 2px var(--glint),inset 1px -2px 3px var(--wash),var(--depth);
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  nav{background-color:var(--glass);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5)}
+}
+nav button{
+  min-height:55px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;
+  font-weight:550;font-size:clamp(10px,2.75vw,12px);color:var(--mu);border-radius:26px
+}
+nav button.on{color:var(--at);font-weight:680}
+nav::before{
+  background:linear-gradient(145deg,var(--wash),transparent),var(--tint);
+  border-radius:27px;box-shadow:inset 0 1px 2px var(--glint),inset 0 -1px 2px #bd591718,0 2px 8px #89350711;
+}
+nav button.on .si{stroke-width:2.15}
+nav,nav button{touch-action:pan-y pinch-zoom}
+nav.drag::before{
+  transition:none;transform:translateX(calc(var(--drag) * 100%)) scale(1.08);
+  box-shadow:inset 0 2px 3px var(--glint),inset 0 -2px 4px var(--edge),0 4px 12px #9b430e2e;
+}
+nav.drag button{color:var(--mu);transform:none}
+nav.drag button.over{color:var(--at)}
+nav.drag .over .si{transform:translateY(-2px) scale(1.08)}
+nav .si{transition:transform .18s var(--ease)}
+@media(prefers-reduced-motion:reduce){nav.drag::before{transform:translateX(calc(var(--drag) * 100%))}}
+.ov{
+  position:fixed;inset:0;display:flex;align-items:flex-end;z-index:9;
+  opacity:0;visibility:hidden;pointer-events:none;background:#20121b50;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .17s,visibility .21s
+}
+.ov.o{opacity:1;visibility:visible;pointer-events:auto}
+.ov>div{
+  width:100%;max-width:520px;margin:0 auto;max-height:88vh;max-height:88dvh;overflow:auto;
+  background:var(--solid);border:1px solid var(--edge);box-shadow:inset 0 1px 2px var(--glint),var(--depth);
+  overscroll-behavior:contain;transform:translateY(48px);transition:transform .18s var(--ease)
+}
+.ov.o>div{transform:none}
+#cf{align-items:center;justify-content:center;padding:20px;z-index:12}
+#cf>div{
+  border-radius:26px;max-width:360px;padding:22px 20px;
+  transform:scale(.92);transition:transform .18s var(--ease);
+  border:1px solid var(--edge);box-shadow:0 16px 40px rgba(0,0,0,.28);
+}
+#cf.o>div{transform:none}
+#bk{z-index:10}
+input,textarea{
+  width:100%;min-width:0;padding:13px 14px;border-radius:15px;border:1px solid var(--ln);
+  background:var(--glass);color:var(--tx);font-family:inherit;font-size:16px;
+  margin:2px 0 6px;user-select:text;
+}
+textarea{min-height:110px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.4}
+.r2{display:flex;gap:8px}
+.r2>input:first-child{flex:0 0 100px}
+.r2>input:last-child{flex:1}
+.ch{display:inline-flex;align-items:center;justify-content:center;background:var(--bg);font-size:15px}
+.ch .si{width:22px;height:22px}
+.bt{
+  width:100%;padding:15px;border-radius:18px;text-align:center;
+  background:var(--ember);color:#fff;
+  font-size:16px;font-weight:600;margin-top:10px;
+  box-shadow:0 4px 12px #a0361018;
+}
+.bt.g{background:var(--glass);color:var(--tx);border:1px solid var(--ln);box-shadow:none;margin-top:8px}
+.bt.dg{background:var(--dg);color:#fff;box-shadow:none}
+.b2{display:flex;gap:10px;margin-top:14px}
+.b2 .bt{flex:1;margin-top:0;padding:13px}
+.sg{display:flex;background:var(--wash);border-radius:16px;padding:4px;margin-top:14px;gap:4px}
+.sg button{flex:1;text-align:center;padding:10px 6px;border-radius:12px;font-size:14px;color:var(--mu)}
+.sg .on{background:var(--ember);color:#fff;font-weight:600}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cd{
+  position:relative;aspect-ratio:1;border-radius:13px;background:var(--wash);
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;
+  overflow:hidden;color:var(--cf-tx);
+}
+.cd i{position:absolute;inset:0;background:var(--cf-fill);opacity:var(--p,0)}
+.cd span{position:relative;z-index:1}
+.cd.td{outline:2px solid var(--at);outline-offset:-2px}
+.cd.fu{opacity:.44}
+.mh{justify-content:space-between}
+.mh button{
+  width:44px;height:44px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;
+  font-size:26px;color:var(--at);
+}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g2 b{font-size:28px;display:block;font-weight:700}
+.bars{display:flex;gap:12px;height:112px;margin-top:12px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;color:var(--mu)}
+.bars i{display:block;width:100%;max-width:40px;border-radius:10px;background:linear-gradient(0deg,var(--ac),var(--ac2));margin-bottom:6px}
+.bars i.z{background:var(--ln)}
+.fh{display:flex;align-items:center;justify-content:center;padding:13px;border-radius:14px;border:1.5px dashed var(--ln);background:var(--bg);color:var(--tx);font-size:15px;font-weight:500;margin-top:8px;cursor:pointer;position:relative}
+.fh input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0;width:100%;height:100%}
+#ts{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:20;
+  width:max-content;max-width:calc(100% - 24px);text-align:center;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:20px;
+  background:var(--tx);color:var(--bg);font-size:14px;line-height:1.35;
+  opacity:0;transform:translate(-50%,18px);pointer-events:none;
+  transition:opacity .15s,transform .18s var(--ease);box-shadow:var(--depth);
+}
+#ts.o{opacity:1;transform:translate(-50%,0)}
+#ts.o.act{pointer-events:auto}
+#ts button{
+  padding:5px 10px;border-radius:12px;background:var(--ac2);color:#2b1d15;
+  font-size:13px;font-weight:700;flex:none;
+}
+label,.fl{display:block;font-size:13px;font-weight:570;color:var(--mu);margin:9px 0 4px}
+#sh>div,#bk>div{padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px));border-radius:32px 32px 0 0}
+#sh>div::before,#bk>div::before{content:'';display:block;width:40px;height:5px;border-radius:6px;background:var(--ln);margin:0 auto 12px}
+#sh>div:focus{outline:none}
+.close{background:var(--ln);width:36px;height:36px;color:var(--mu)}
+.close .si{width:18px;height:18px}
+input[type=time]{min-height:46px;appearance:none}
+input:focus,textarea:focus{outline:2px solid var(--at);outline-offset:1px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.chips[aria-labelledby=dl]{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.ch,.ch[data-a=emo]{border:1.5px solid transparent;min-width:0;color:var(--mu);width:100%;height:42px;border-radius:13px;padding:0}
+.ch[data-a=emo]{color:var(--ink)}
+.ch .si{color:inherit}
+.ch.on,.ch[data-a=emo].on{border-color:var(--at);box-shadow:0 0 0 1px var(--at)}
+.ch[data-a=dy].on{border:0;background:var(--tint);color:var(--at);font-weight:630;box-shadow:none}
+[data-a=del].bt{color:var(--dg)}
+[data-t=dark] [data-a=del].bt{color:#ffa899}
+.stat-row{margin-top:16px;gap:5px}
+.stat-row strong{min-width:50px;text-align:right;color:var(--tx)}
+.stat-row+.pb{margin-top:6px}
+body:has(.ov.o){overflow:hidden}
+@media(min-width:800px){
+  main{padding-top:clamp(36px,7vh,80px)}
+  main[data-page=home]{
+    max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+    gap:clamp(30px,5vw,68px);align-items:start;padding-inline:36px
+  }
+  .today{position:sticky;top:30px}
+  .today .hd{margin-bottom:28px}
+  .today h1{font-size:40px}
+  .scene{aspect-ratio:2.2;padding:22px}
+  .plan{padding-top:4px}
+  .plan .entry,.starter{padding:16px;min-height:82px}
+  .plan .tabs{margin-bottom:18px}
+  .ov{align-items:center}
+  #sh>div,#bk>div{border-radius:30px;padding:24px 28px}
+  #sh:not(.o)>div,#bk:not(.o)>div{transform:scale(.97)}
+  #sh>div::before,#bk>div::before{display:none}
+}
+@media(max-width:370px){
+  :root{--pad:12px}
+  h1{font-size:26px}
+  .when{font-size:12px}
+  .hd,.quick,.line,.hb{gap:7px}
+  .scene{padding:14px;min-height:134px}
+  .summary{gap:9px}
+  .summary h2{font-size:18px}
+  .entry,.starter{padding:10px}
+  .ic{width:42px;height:42px;border-radius:14px}
+  .nm{font-size:15px}
+  .acts{gap:10px;padding-right:0}
+  .meta{font-size:12px}
+  nav{left:7px;right:7px}
+  nav button{font-size:9.5px}
+  #sh>div,#bk>div{padding-inline:14px}
+  .ch{font-size:13px}
+  .cg{gap:4px}
+  .cd{font-size:13px;border-radius:10px}
+}
+@media(hover:hover) and (pointer:fine){
+  :is(.starter,.add,.round,.entry):hover{box-shadow:inset 0 1px 2px var(--glint),var(--depth)}
+  :is(.starter,.round,.add,.ck,.bt):hover{transform:translateY(-2px)}
+  .hb:hover .nm,nav button:hover,.tabs button:hover{color:var(--at)}
+}
+/* One transition for a view. Fast taps interrupt it rather than queueing rows. */
+button{transition:transform .14s var(--ease)}
+button:active:not(:disabled){transform:scale(.96);transition-duration:.065s}
+nav button{transition:color .14s,transform .14s var(--ease)}
+nav::before{will-change:transform}
+nav.drag button{transition:none}
+nav.drag .si{transition:transform .11s var(--ease)}
+nav button.on .si{animation:settle .21s var(--ease)}
+.rg-a{transition:stroke-dasharray .29s var(--ease),opacity .13s}
+.sw{animation:arrive .18s var(--ease)}
+@keyframes press{from{transform:scale(.72)}65%{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes arrive{from{opacity:.65;transform:translateY(5px)}}
+@keyframes settle{from{transform:scale(.92)}55%{transform:scale(1.04)}}
+@keyframes verifying{to{transform:rotate(360deg)}}
+#pinMsg.checking{display:flex;align-items:center;justify-content:center;gap:9px}
+#pinMsg.checking::before{
+  content:'';width:14px;height:14px;border-radius:50%;border:2px solid var(--ln);
+  border-top-color:var(--at);animation:verifying .75s linear infinite
+}
+/* A translucent tint keeps the glass effect during Android WebView scrolling
+   without resampling everything behind the dock or dialog each frame. */
+@media (pointer:coarse),(hover:none){
+  nav,.ov,.badge,#pin .pin-symbol{backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav{background:linear-gradient(125deg,var(--wash),transparent 75%),var(--solid)}
+  .badge{background:linear-gradient(145deg,#9c7562ee,#482835dc)}
+  [data-t=dark] .badge{background:linear-gradient(145deg,#746078ee,#30243bde)}
+  .ov{background:#22101c69}
+  .c,.starter,.add{box-shadow:inset 0 1px 1px var(--glint),0 3px 10px -5px #53200629}
+  .entry{contain:layout style}
+  body::before{transform:translateZ(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+#v:focus{outline:none}
+/* The tracker is hidden in HTML until the local screen lock opens. */
+#tracker[hidden],#pin[hidden],#pin [hidden]{display:none!important}
+#pin{
+  --key:clamp(54px,min(18vw,8.8vh),76px);
+  --gap:clamp(9px,1.75vh,17px);
+  --poster:clamp(109px,20vh,180px);
+  display:flex;min-height:100vh;min-height:100dvh;justify-content:center;align-items:center;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  text-align:center;user-select:none;-webkit-user-select:none;
+}
+.pin-panel{width:min(100%,440px);position:relative;padding:12px 16px 8px}
+.pin-art{position:relative;margin:0 auto 38px}
+#pinSky{height:var(--poster);min-height:0;aspect-ratio:auto;margin:0;border-radius:30px;padding:0}
+#pinSky::before{background:linear-gradient(0deg,#29132645,transparent 55%)}
+#pinSky>svg{height:100%;width:100%}
+.pin-symbol{
+  position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);width:72px;height:72px;
+  display:grid;place-items:center;border-radius:26px;color:white;
+  background:linear-gradient(135deg,#ffb46ec9,#ec5712e0 66%,#be3e0de0);
+  border:1.5px solid #fffa;box-shadow:inset 0 2px 2px #fff8,inset 0 -2px 6px #ffc68277,0 8px 19px -4px #99371950;
+  backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)
+}
+.pin-symbol svg{width:35px;height:35px;filter:drop-shadow(0 1px 1px #9a321c35)}
+.pin-name{font-size:14px;font-weight:570;letter-spacing:.005em;color:var(--mu)}
+#pinTitle{font-size:clamp(23px,6.5vw,28px);margin:7px 0 0;outline:none;letter-spacing:-.035em}
+#pinDots{display:flex;align-items:center;justify-content:center;gap:18px;margin:clamp(16px,2.7vh,28px) auto 10px}
+#pinDots i{
+  width:15px;height:15px;border-radius:50%;background:var(--glass);
+  border:1.5px solid color-mix(in srgb,var(--at) 55%,transparent);
+  box-shadow:inset 0 1px 1px #7e391519;transition:background-color .15s
+}
+#pinDots i.lit{background:var(--ac);border-color:transparent;box-shadow:0 2px 7px #f5773255;animation:press .15s var(--ease)}
+#pinDots.shake{animation:pinShake .21s ease-out}
+@keyframes pinShake{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+#pinMsg{display:grid;place-items:center;margin:0 auto 12px;font-size:14px;color:var(--mu);min-height:40px;max-width:310px;line-height:1.4}
+#pinMsg.error{color:var(--dg);font-weight:560}
+[data-t=dark] #pinMsg.error{color:#ffad99}
+#pinPad{
+  display:grid;grid-template-columns:repeat(3,var(--key));justify-content:center;align-items:center;
+  gap:var(--gap) clamp(19px,7.2vw,34px);margin:auto
+}
+#pinPad button{
+  display:grid;place-items:center;width:var(--key);height:var(--key);font-weight:510;
+  font-size:clamp(24px,3.4vh,30px);line-height:1;border-radius:50%;border:1px solid var(--edge);
+  background:linear-gradient(140deg,var(--wash),transparent 70%),var(--glass);
+  box-shadow:inset 0 1px 1px var(--glint),inset 0 -1px 1px var(--wash),var(--shadow);
+}
+#pinPad button[data-key="0"]{grid-column:2}
+#pinPad button[data-key=erase]{background:none;box-shadow:none;border-color:transparent;color:var(--mu)}
+#pinPad .si{width:27px;height:27px}
+#pinPad button:active{transform:scale(.94);background:var(--tint);color:var(--at)}
+#pinPad[aria-disabled=true]{opacity:.54;pointer-events:none}
+#pinFoot{min-height:44px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:14px}
+#pinFoot button{color:var(--at);font-weight:600;font-size:14px;padding:12px 8px}
+.pin-row{display:flex;gap:10px;align-items:center}
+.pin-row .si{color:var(--at)}
+@media(min-width:560px) and (min-height:710px){
+  #pin{padding:24px 0;--poster:clamp(125px,18vh,164px);--key:clamp(56px,8.35vh,74px)}
+  .pin-panel{padding:15px 16px 8px;border-radius:40px;background:var(--wash);border:1px solid var(--edge);box-shadow:var(--depth)}
+}
+@media(max-height:735px){
+  #pin{--poster:clamp(90px,17vh,122px);--gap:9px;--key:clamp(48px,8.65vh,62px)}
+  .pin-art{margin-bottom:28px}
+  .pin-symbol{height:56px;width:56px;bottom:-20px;border-radius:21px}
+  .pin-symbol svg{width:28px;height:28px}
+  #pinDots{margin:14px auto 6px}
+  #pinMsg{margin-bottom:6px;font-size:13px;min-height:35px}
+  #pinFoot{margin-top:4px}
+}
+@media(max-height:540px) and (min-width:530px){
+  .pin-panel{width:min(100%,780px);display:grid;column-gap:18px;grid-template-columns:1fr 1fr;align-items:center}
+  .pin-art{width:100%;grid-column:1;grid-row:1}
+  #pinPad{grid-column:2;grid-row:1 / span 5;column-gap:18px}
+  #pinFoot{grid-column:2;margin:0}
+  #pinTitle{font-size:21px}
+  #pinMsg{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+<section id="pin" role="main" aria-labelledby="pinTitle">
+  <div class="pin-panel">
+    <div class="pin-art" aria-hidden="true">
+      <div class="scene" id="pinSky"></div>
+      <span class="pin-symbol">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2">
+          <path d="M9 14V9a7 7 0 0 1 14 0v5"/>
+          <rect x="5" y="13" width="22" height="16" rx="5" fill="#fff" fill-opacity=".2"/>
+          <circle cx="16" cy="20" r="1.8" stroke="none" fill="currentColor"/><path d="M16 20v3"/>
+        </svg>
+      </span>
+    </div>
+    <p class="pin-name">Әдет трекері</p>
+    <h1 id="pinTitle" tabindex="-1">PIN-код</h1>
+    <div id="pinDots" role="img" aria-label="4 цифрдың 0-і енгізілді"><i></i><i></i><i></i><i></i></div>
+    <p id="pinMsg" aria-live="polite" aria-atomic="true"></p>
+    <div id="pinPad" role="group" aria-label="Сандық пернетақта"></div>
+    <div id="pinFoot">
+      <button type="button" id="pinAgain" hidden>Қайта енгізу</button>
+      <button type="button" id="pinCancel" hidden>Бас тарту</button>
+      <button type="button" id="pinRetry" hidden>Қайта көру</button>
+    </div>
+    <noscript>Трекерді ашу үшін браузерде JavaScript қосыңыз.</noscript>
+  </div>
+</section>
+<div id="tracker" hidden inert>
+<main id="v" tabindex="-1"></main>
+<nav id="nav" aria-label="Негізгі навигация">
+  <button type="button" data-a="tab" data-t="home"><svg class="si" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z"/></svg></button>
+  <button type="button" data-a="tab" data-t="habs"><svg class="si" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="4.5"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5h2M14.5 15.5h2"/></svg></button>
+  <button type="button" data-a="tab" data-t="cal"><svg class="si" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button>
+  <button type="button" data-a="tab" data-t="stats"><svg class="si" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></button>
+  <button type="button" data-a="tab" data-t="set"><svg class="si" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+</nav>
+<div id="sh" class="ov" data-a="cl"></div>
+<div id="bk" class="ov" data-a="bcl"></div>
+<div id="cf" class="ov" data-a="ccl"></div>
+<div id="ts" role="status" aria-live="polite"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),
+  D=['Дс','Сс','Ср','Бс','Жм','Сб','Жк'],
+  WF=['дүйсенбі','сейсенбі','сәрсенбі','бейсенбі','жұма','сенбі','жексенбі'],
+  M=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'],
+  TABS=['home','habs','cal','stats','set'],
+  TL={home:'Бүгін',habs:'Әдеттер',cal:'Күнтізбе',stats:'Статистика',set:'Баптаулар'},
+  IN={bottle:'Су',run:'Жүгіру',book:'Оқу',leaf:'Жапырақ',moon:'Ұйқы',apple:'Тамақ',dumbbell:'Жаттығу',pen:'Жазу',heart:'Жүрек',steps:'Қадам'},
+  IC={
+    bottle:'<path d="M12 2C10 6 5 10 5 14a7 7 0 1 0 14 0c0-4-5-8-7-12ZM9 14q0 2 2 3"/>',
+    run:'<circle cx="14.5" cy="4.5" r="1.8"/><path d="M7 21l3.5-6.5L8 11.5 11.5 8l3 2.5 3.5.5M11 15l3 2.5 1 3.5M8 9l-2.5 3"/>',
+    book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/>',
+    leaf:'<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19c3-4 6-7 9-9"/>',
+    moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+    apple:'<path d="M12 7c-2-1.5-6-1-6 4 0 4 2.5 9 4.5 9 1 0 1-.6 1.5-.6s.5.6 1.5.6c2 0 4.5-5 4.5-9 0-5-4-5.5-6-4zM12 7c0-2 1-3.5 3-4"/>',
+    dumbbell:'<path d="M4 14l6 6M2 17l5 5M14 4l6 6M17 2l5 5M7 17l10-10"/>',
+    pen:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    steps:'<path d="M8 4c2 0 3 2 3 4.5S10 13 8 13 5 11 5 8.5 6 4 8 4zM8 16v2M16 9c2 0 3 2 3 4.5S18 18 16 18s-3-2-3-4.5S14 9 16 9z"/>'
+  },
+  E=Object.keys(IC),
+  PL='<path d="M12 5v14M5 12h14"/>',
+  MN='<path d="M5 12h14"/>',
+  CK='<path d="M5 12.5l4.5 4.5L19 7.5"/>';
+
+const k=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+  wd=d=>(d.getDay()+6)%7,
+  parseKey=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])},
+  ad=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),
+  esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+  sv=(p,c='')=>`<svg class="si${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`,
+  ico=n=>IC[n]?sv(IC[n]):`<span style="font-size:25px">${esc(n)}</span>`;
+
+function validDate(s){
+  if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+  const[y,m,d]=s.split('-').map(Number);
+  if(y<1970||y>2100||m<1||m>12||d<1||d>31)return false;
+  const dt=new Date(y,m-1,d);
+  return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d;
+}
+function validTime(s){
+  if(typeof s!=='string'||!/^\d{2}:\d{2}$/.test(s))return false;
+  const[h,m]=s.split(':').map(Number);
+  return h>=0&&h<=23&&m>=0&&m<=59;
+}
+function clampGoal(v){
+  const n=Math.floor(+v);
+  return Number.isFinite(n)?Math.min(999,Math.max(1,n)):1;
+}
+function normalize(raw){
+  const o=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+  const t=k(new Date());
+  const hs=(Array.isArray(o.habits)?o.habits:[])
+    .filter(h=>h&&typeof h==='object'&&!Array.isArray(h))
+    .map(h=>{
+      const days=Array.from({length:7},(_,j)=>Array.isArray(h.days)&&j<h.days.length?(h.days[j]?1:0):1);
+      if(!days.some(Boolean))days.fill(1);
+      const goal=clampGoal(h.goal);
+      const gh={};
+      if(h.gh&&typeof h.gh==='object'&&!Array.isArray(h.gh)){
+        for(const[dk,gv]of Object.entries(h.gh)){
+          if(validDate(dk))gh[dk]=clampGoal(gv);
+        }
+      }
+      const ic=Array.from(String(h.icon||'bottle').trim()).slice(0,12).join('')||'bottle';
+      return{
+        id:+h.id>0&&Number.isFinite(+h.id)?Math.floor(+h.id):0,
+        name:String(h.name||'Әдет').trim().slice(0,60)||'Әдет',
+        icon:ic,
+        goal,
+        unit:String(h.unit||'').trim().slice(0,30),
+        days,
+        time:validTime(h.time)?h.time:'',
+        c:validDate(h.c)?h.c:t,
+        gh
+      };
+    });
+  let mx=hs.reduce((a,h)=>Math.max(a,h.id),0);
+  const used=new Set();
+  hs.forEach(h=>{
+    if(h.id<1||used.has(h.id))h.id=++mx;
+    used.add(h.id);
+  });
+  const validIds=new Set(hs.map(h=>String(h.id)));
+  const lg={};
+  if(o.logs&&typeof o.logs==='object'&&!Array.isArray(o.logs)){
+    for(const[dk,l]of Object.entries(o.logs)){
+      if(!validDate(dk)||!l||typeof l!=='object'||Array.isArray(l))continue;
+      const q={};
+      for(const[id,v]of Object.entries(l)){
+        const num=Math.floor(+v);
+        if(validIds.has(id)&&Number.isFinite(num)&&num>0)q[id]=Math.min(9999,num);
+      }
+      if(Object.keys(q).length)lg[dk]=q;
+    }
+  }
+  return{
+    v:1,
+    habits:hs,
+    logs:lg,
+    theme:['auto','light','dark'].includes(o.theme)?o.theme:'auto',
+    seq:Math.max(Math.floor(+o.seq)||1,mx+1)
+  };
+}
+let corruptLoad=false;
+function load(){
+  try{
+    const raw=localStorage.getItem('adet');
+    if(!raw)return normalize(null);
+    return normalize(JSON.parse(raw));
+  }catch(e){
+    console.error('localStorage оқу қатесі:',e);
+    corruptLoad=true;
+    return normalize(null);
+  }
+}
+
+let S=normalize(null),tab='home',todayKey=k(new Date()),sel=parseKey(todayKey),cm=new Date(sel.getFullYear(),sel.getMonth(),1),
+  dr=null,nw=0,flt='all',waitingExact=false,cfRes=null,lfSh=null,lfBk=null,lfCf=null,tt=null,undoCtx=null;
+
+function st(){
+  try{
+    localStorage.setItem('adet',JSON.stringify(S));
+  }catch(e){
+    console.error('localStorage сақтау қатесі:',e);
+    toast('Деректер сақталмады (жад толуы мүмкін)');
+  }
+}
+const LN=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+
+// A habit is replaced when its goal changes. Its sorted history can be reused.
+const goalKeys=new WeakMap();
+function goalAt(h,dk){
+  let keys=goalKeys.get(h);
+  if(!keys){keys=Object.keys(h.gh||{}).sort();goalKeys.set(h,keys)}
+  if(!keys.length)return h.goal;
+  let i=keys.length-1;
+  while(i>0&&keys[i]>dk)i--;
+  return h.gh[keys[i]];
+}
+const cnt=(h,d)=>S.logs[k(d)]?.[h.id]||0,
+  done=(h,d)=>cnt(h,d)>=goalAt(h,k(d)),
+  sch=(h,d)=>h.days[wd(d)]&&k(d)>=h.c;
+
+function daily(d){
+  const dk=k(d),weekday=wd(d),log=S.logs[dk];
+  let n=0,total=0;
+  for(const h of S.habits){
+    if(!h.days[weekday]||dk<h.c)continue;
+    total++;
+    if(log?.[h.id]>=goalAt(h,dk))n++;
+  }
+  return {n,total,p:total?n/total:0};
+}
+const fr=d=>daily(d).p;
+let streaks=new WeakMap();
+function streak(h){
+  if(streaks.has(h))return streaks.get(h);
+  let d=parseKey(todayKey),s=0;
+  for(let dk=todayKey;dk>=h.c;dk=k(d)){
+    if(h.days[wd(d)]){
+      if(S.logs[dk]?.[h.id]>=goalAt(h,dk))s++;
+      else if(dk!==todayKey)break;
+    }
+    d=ad(d,-1);
+  }
+  streaks.set(h,s);
+  return s;
+}
+
+// Scan each day once for the whole list and reuse the same dates and logs.
+// Empty days still break streaks on their scheduled weekdays.
+function statistics(){
+  const hs=S.habits,td=parseKey(todayKey),start30=k(ad(td,-29));
+  const rows=hs.map(h=>({h,run:0,count:0,planned:0,rate:0}));
+  let oldest=start30,tot=0,mxB=0,count=0,planned=0;
+  for(const h of hs)if(h.c<oldest)oldest=h.c;
+  const bars=[];
+  const day=parseKey(oldest);
+  for(let dk=oldest;dk<=todayKey;dk=k(day)){
+    const weekday=wd(day),log=S.logs[dk],recent=dk>=start30;
+    let doneToday=0,due=0;
+    for(const row of rows){
+      const h=row.h;
+      if(dk<h.c||!h.days[weekday])continue;
+      if(recent){row.planned++;due++}
+      if(log?.[h.id]>=goalAt(h,dk)){
+        tot++;
+        if(++row.run>mxB)mxB=row.run;
+        if(recent){row.count++;doneToday++}
+      }else row.run=0;
+    }
+    if(recent){
+      planned+=due;count+=doneToday;
+      bars.push({weekday,p:due?doneToday/due:0});
+    }
+    day.setDate(day.getDate()+1);
+  }
+  for(const row of rows)row.rate=row.planned?row.count/row.planned:0;
+  return {tot,mxB,r:planned?count/planned:0,rows,week:bars.slice(-7)};
+}
+
+function ring(p,t,s=54){
+  const cp=Math.min(1,Math.max(0,p));
+  return `<svg width="${s}" height="${s}" viewBox="0 0 44 44" role="img" aria-label="Орындалу: ${esc(t)}"><circle cx="22" cy="22" r="18" fill="none" stroke-width="4" style="stroke:var(--ln)"/><circle class="rg-a" cx="22" cy="22" r="18" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(cp*113.1).toFixed(2)} 113.1" transform="rotate(-90 22 22)" style="stroke:var(--at);opacity:${cp>0?1:0}"/><text x="22" y="26" text-anchor="middle" font-size="11" font-weight="600" style="fill:currentColor">${esc(t)}</text></svg>`;
+}
+
+const clock=sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>');
+const fire=sv('<path d="M13 1c1 6-5 7-4 12-2-1-2.8-3-2.5-5C0 16 6 22 12 22c6.5 0 11-6.5 6-13 .1 2-1 3.5-2.1 3.8C18 7 15 3 13 1Z"/>','fire');
+const suggestions=[
+  {icon:'bottle',name:'Су ішу',goal:8,unit:'стақан'},
+  {icon:'book',name:'Кітап оқу',goal:1,unit:''},
+  {icon:'dumbbell',name:'Жаттығу',goal:1,unit:''}
+];
+
+function card(h,d,full){
+  const dk=k(d),future=dk>k(new Date()),active=sch(h,d),c=cnt(h,d),g=active?goalAt(h,dk):h.goal;
+  const ok=active&&c>=g,s=streak(h),en=active&&!future;
+  const quantity=g>1?(active?c+' / '+g:'Мақсат '+g)+(h.unit?' '+esc(h.unit):''):'';
+  const detail=quantity||(!active?'Демалыс күні':s?fire+s+' күн қатарынан':ok?'Орындалды':h.time?'':'Жоспарда');
+  const streakLabel=quantity&&s&&active?'<span class="time">'+fire+s+' күн</span>':'';
+  const time=h.time&&active?'<span class="time">'+clock+esc(h.time)+'</span>':'';
+  const days=full?'<div class="dw" role="img" aria-label="Апта күндері '+D.filter((_,i)=>h.days[i]).join(', ')+'">'+D.map((x,i)=>`<i class="${h.days[i]?'on':''}">${x}</i>`).join('')+'</div>':'';
+  const action=future?'болашақ күн':g===1?(ok?'орындалды':'орындалмады'):ok?'санақты нөлге түсіру':'1 қосу';
+  const label=[esc(h.name),quantity,action].filter(Boolean).join(', ');
+  const btn=active
+    ?`<div class="acts">${en&&g>1&&c>0?`<button type="button" class="ck mn2" data-a="dec" data-id="${h.id}" aria-label="${esc(h.name)}, 1 азайту">${sv(MN)}</button>`:''}
+      <button type="button" class="ck${ok?' ok':g>1?' incr':''}${future?' dis':''}" data-a="tg" data-id="${h.id}"${g===1?` role="checkbox" aria-checked="${ok}"`:''}${future?' aria-disabled="true"':''} aria-label="${label}">${ok?sv(CK):g>1?sv(PL):''}</button></div>`
+    :'<div class="ck dis" aria-hidden="true"></div>';
+  return `<div data-hid="${h.id}" data-complete="${ok?1:0}" class="c entry${h.id===nw?' sw':''}${active?'':' off'}">
+    <div class="line"><button type="button" class="hb" data-a="edit" data-id="${h.id}" aria-label="Өзгерту: ${esc(h.name)}">
+      <span class="ic" data-icon="${esc(h.icon)}" aria-hidden="true">${ico(h.icon)}</span>
+      <span class="f"><span class="nm">${esc(h.name)}</span><span class="meta">${detail}${streakLabel}${time}</span></span>
+    </button>${btn}</div>
+    ${g>1&&active?`<div class="pb"><i style="transform:scaleX(${Math.min(1,c/g).toFixed(3)})"></i></div>`:''}${days}
+  </div>`;
+}
+
+// Draw the landscape locally, including in the offline Android bundle.
+function landscape(){
+  const pine=(x,y,h)=>`<path transform="translate(${x} ${y}) scale(${h/40})" d="M0-40L-5-26L-2-27L-8-17L-4-18L-11-6L-1-8V0H1V-8L10-6L4-18L8-17L3-27L5-26Z"/>`;
+  const trees=(list)=>list.map(p=>pine(...p)).join('');
+  return `<svg viewBox="0 0 420 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset=".96" stop-color="var(--haze)"/></linearGradient>
+      <linearGradient id="water" x2="0" y2="1"><stop stop-color="var(--lake)"/><stop offset="1" stop-color="var(--shore)"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="var(--light)" stop-opacity=".7"/><stop offset="1" stop-color="var(--light)" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path fill="url(#sky)" d="M0 0H420V119H0Z"/>
+    <g class="sun"><circle cx="310" cy="65" r="72" fill="url(#halo)"/><circle cx="310" cy="65" r="25" fill="var(--light)"/></g>
+    <g class="stars" fill="var(--light)"><circle cx="62" cy="27" r="1"/><circle cx="98" cy="43" r="1.4"/><circle cx="132" cy="16" r="1"/><circle cx="159" cy="38" r="1"/><circle cx="203" cy="27" r="1.4"/><circle cx="253" cy="47" r="1"/><circle cx="375" cy="37" r="1.4"/><circle cx="345" cy="19" r="1"/><path d="M238 14l1 4 4 1-4 1-1 4-1-4-4-1 4-1zM36 43l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></g>
+    <g opacity=".35" fill="var(--light)">
+      <path d="M18 37h107c-21-2-19-5-33-4-14-13-28-8-33-3-14-3-23 5-41 7zM145 56h98c-23-1-29-11-46-5-21-4-29 3-52 5zM329 52h87c-11-5-20-5-26-4-13-9-24-4-31 1z"/>
+      <path d="M273 64h89v1h-89zM81 41h78v1H81z"/>
+    </g>
+    <g class="birds" fill="none" stroke="var(--wood)" stroke-width="1.65" stroke-linecap="round">
+      <path d="M183 35q7-1 11 4 3-7 10-8M212 24q5 0 8 3 2-4 7-5M229 42q5-1 8 2 3-5 7-5"/>
+    </g>
+    <path fill="var(--ridge)" d="M0 73L45 52 84 69 95 66 119 74 172 59 199 73 216 68 248 84 270 80 307 93 351 70 364 74 401 55 420 54V119H0Z"/>
+    <path fill="var(--slope)" d="M0 52L35 61 62 74 86 77 139 94 181 80 222 86 241 93 290 104 335 93 372 81 420 71V119H0Z"/>
+    <path fill="var(--shore)" d="M0 62Q38 71 74 90T147 99L178 95 208 103 247 107 277 114H321L350 106 375 99 420 92V122H0Z"/>
+    <path fill="url(#water)" d="M0 114H420V180H0Z"/>
+    <g class="ripples" stroke="var(--ripple)" stroke-linecap="round">
+      <path d="M275 115h65m-40 2h20m-35 4h45m-30 4h22m-34 3h15m5 0h26m-33 4h17m-24 5h35m-26 5h17m-40 3h35m6 0h12"/>
+      <path opacity=".48" d="M212 120h15m30 3h20m55 1h15m-88 7h22m-60 6h37m-2 4h20m-2 8h45m-40 5h38m-31 4h14"/>
+    </g>
+    <g fill="var(--wood)">
+      <path d="M0 72Q49 88 92 103T170 117L238 124 171 128 275 143 235 180H0ZM420 86L388 103 366 112 337 118 381 121 354 129 420 137Z"/>
+      ${trees([[4,92,34],[24,98,44],[39,99,29],[58,109,43],[72,107,23],[92,111,30],[111,118,23],[123,118,16],[379,114,22],[390,114,32],[402,106,26],[416,114,47]])}
+    </g>
+    <g fill="var(--near)">
+      <path d="M0 91Q71 125 112 128T241 150Q278 165 342 168L420 154V180H0ZM420 107L397 121 381 132 351 137 359 139 332 147 389 149 420 150Z"/>
+      ${trees([[2,126,67],[23,125,45],[39,129,59],[52,137,48],[74,138,35],[83,136,24],[109,142,29],[397,147,57],[414,152,88],[380,144,37],[365,142,22]])}
+    </g>
+  </svg>`;
+}
+
+function summaryText(n,total,future,first){
+  const hr=new Date().getHours();
+  const greeting=hr<5?'Қайырлы түн!':hr<12?'Қайырлы таң!':hr<18?'Қайырлы күн!':'Қайырлы кеш!';
+  const subtitle=first?'Алғашқы әдетіңді таңда.':!total?'Бұл күнге жоспар жоқ.':future?total+' әдет жоспарланған':n===total?'Барлық әдет орындалды!':`Орындалғаны ${n} / ${total}`;
+  const title=first?greeting:!total?'Бос күн':n===total&&!future?'Жарайсың!':'Күндік жоспар';
+  return {title,subtitle};
+}
+function dayLabel(d,t,f){
+  return `${d.getDate()} ${M[d.getMonth()]}, ${WF[wd(d)]}${t?', бүгін':''}${f===1?', толық орындалды':f>0?', жартылай орындалды':''}`;
+}
+function home(withArt=true){
+  const d=sel,tk=todayKey,td=parseKey(tk),dk=k(d),isT=dk===tk,future=dk>tk;
+  const hs=S.habits.filter(h=>sch(h,d)),n=hs.filter(h=>done(h,d)).length,total=hs.length;
+  const p=total?n/total:0,first=!S.habits.length;
+  const {title,subtitle}=summaryText(n,total,future,first);
+  const base=dk>=k(ad(td,-3))&&dk<=k(ad(td,3))?td:d;
+  const filters=[['all','Барлығы'],['todo','Қалғаны'],['done','Дайын']];
+  let week='',selectedDay=3;
+  for(let i=-3;i<=3;i++){
+    const x=ad(base,i),xk=k(x),f=fr(x),t=xk===tk,selected=xk===dk;
+    if(selected)selectedDay=i+3;
+    week+=`<button type="button" class="wd${selected?' on':''}${t?' td':''}${f===1?' dn':f>0?' hf':''}" data-a="day" data-d="${xk}" aria-pressed="${selected}"${t?' aria-current="date"':''} aria-label="${dayLabel(x,t,f)}">${D[wd(x)]}<b>${x.getDate()}</b></button>`;
+  }
+  const header=`<div class="hd">
+    <div class="f"><h1>${isT?'Бүгін':d.getDate()+' '+M[d.getMonth()]}</h1>
+    <button type="button" class="when" data-a="pick" aria-label="${d.getDate()} ${M[d.getMonth()]}, ${WF[wd(d)]}. Күнтізбеден таңдау">${isT?d.getDate()+' '+M[d.getMonth()]:d.getFullYear()+' жыл'}, ${WF[wd(d)]}${sv('<path d="M6 9l6 6 6-6"/>')}</button></div>
+    <div class="quick">${isT?`<button type="button" class="round" data-a="bell" aria-label="Хабарландыруға рұқсат беру">${sv('<path d="M5 17v-6a7 7 0 0 1 14 0v6l1.5 1h-17zM10 21h4"/>')}</button>`:`<button type="button" class="jump" data-a="day" data-d="${tk}">Бүгін</button>`}
+    <button type="button" class="round hot" data-a="new" aria-label="Жаңа әдет қосу">${sv(PL)}</button></div>
+  </div>`;
+  const summary=`<div class="scene">${withArt?landscape():''}<div class="summary" aria-live="polite" aria-atomic="true">
+    ${total?`<div class="badge">${ring(p,Math.round(p*100)+'%',58)}</div>`:''}
+    <div><h2>${title}</h2><p>${subtitle}</p></div>
+  </div></div>`;
+  const starter=first?`<div class="sectionTitle"><h2>Дайын үлгілер</h2></div>`+suggestions.map((a,i)=>
+    `<button type="button" class="starter" data-a="suggest" data-i="${i}"><span class="ic" data-icon="${a.icon}">${ico(a.icon)}</span><span class="f"><span class="nm">${a.name}</span><span class="meta">${a.goal>1?a.goal+' '+a.unit:'Күн сайын'}</span></span>${sv(PL)}</button>`).join(''):'';
+  const segment=total?`<div class="tabs" role="group" aria-label="Сүзгі" style="--sel:${filters.findIndex(([v])=>v===flt)}">${filters.map(([v,l])=>`<button type="button" class="${flt===v?'on':''}" data-a="flt" data-v="${v}" aria-pressed="${flt===v}">${l}</button>`).join('')}</div>`:'';
+  const content=total?hs.map(h=>card(h,d,false)).join(''):first?starter:
+    '<div class="c sb empty">Бұл күнге жаңа әдет қоса аласың.</div>';
+  return `<section class="today">${header}<div class="wk" style="--sel:${selectedDay}">${week}</div>${summary}</section>
+    <section class="plan">${segment}<div class="items">${content}</div>
+    <button type="button" class="add${first?' primary':''}" data-a="new">${sv(PL)}${first?'Өз әдетімді қосу':'Жаңа әдет қосу'}</button></section>`;
+}
+
+function habs(){
+  const d=sel,hs=S.habits,sd=hs.filter(h=>sch(h,d)),n=sd.filter(h=>done(h,d)).length;
+  const grp=a=>{
+    const l=hs.filter(h=>a?h.goal>1:h.goal===1);
+    return l.length?l.map(h=>card(h,d,1)).join(''):`<div class="c sb" style="text-align:center">${a?'Белсенділік әлі жоқ.':'Әдет әлі жоқ.'}</div>`;
+  };
+  return `<div class="r tr"><h1>Әдеттер</h1>${ring(sd.length?n/sd.length:0,n+'/'+sd.length,48)}</div>${grp(0)}<button type="button" class="add" data-a="new">${sv(PL)}Жаңа әдет қосу</button><h2 class="sec">Белсенділіктер</h2>${grp(1)}<button type="button" class="add" data-a="newa">${sv(PL)}Жаңа белсенділік қосу</button>`;
+}
+
+function cal(){
+  const y=cm.getFullYear(),m=cm.getMonth(),f=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),t=k(new Date());
+  let g=D.map(x=>`<div class="sb" style="text-align:center">${x}</div>`).join('');
+  for(let i=0;i<wd(f);i++)g+='<div aria-hidden="true"></div>';
+  for(let i=1;i<=n;i++){
+    const d=new Date(y,m,i),dk=k(d),fu=dk>t,p=fu?0:fr(d),isT=dk===t;
+    g+=`<button type="button" class="cd${isT?' td':''}${fu?' fu':''}" style="--p:${p.toFixed(2)};--n:${i}" data-a="day" data-d="${dk}"${isT?' aria-current="date"':''} aria-label="${i} ${M[m]}, ${fu?'болашақ күн':Math.round(p*100)+'% орындалды'}"><i></i><span>${i}</span></button>`;
+  }
+  return `<h1>Күнтізбе</h1><div class="c"><div class="r mh"><button type="button" data-a="cm" data-n="-1" aria-label="Алдыңғы ай">‹</button><div class="f nm" style="text-align:center">${M[m]} ${y}</div><button type="button" data-a="cm" data-n="1" aria-label="Келесі ай">›</button></div><div class="cg">${g}</div></div><div class="sb" style="text-align:center">Күнді таңдап, сол күнгі әдеттерді қара.</div>`;
+}
+
+function stats(){
+  const hs=S.habits;
+  if(!hs.length)return `<h1>Статистика</h1><div class="c sb" style="text-align:center">Әдет қосқаннан кейін мұнда нәтиже көрінеді.</div>`;
+  const {tot,mxB,r,rows,week}=statistics();
+  const bars=week.map(({weekday,p})=>{
+    const pct=Math.round(p*100);
+    return `<div aria-label="${D[weekday]}: ${pct}%" title="${pct}%"><i class="${p===0?'z':''}" style="height:${p===0?4:Math.max(8,Math.round(p*82))}px"></i>${D[weekday]}</div>`;
+  }).join('');
+  return `<h1>Статистика</h1>`
+    +`<div class="c r">${ring(r,Math.round(r*100)+'%',64)}<div class="f"><div class="nm">Соңғы 30 күн</div><div class="sb">жоспардың орындалуы</div></div></div>`
+    +`<div class="g2"><div class="c"><b>${mxB}</b><div class="sb">ең ұзақ серия, күн</div></div><div class="c"><b>${tot}</b><div class="sb">барлығы орындалды</div></div></div>`
+    +`<div class="c"><div class="nm">Соңғы 7 күн</div><div class="bars">${bars}</div></div>`
+    +`<div class="c"><div class="nm">Әдеттер бойынша</div>${rows.map(({h,rate:rv})=>{return `<div class="meta stat-row"><span class="f">${esc(h.name)}</span> ${fire} ${streak(h)} күн <strong>${Math.round(rv*100)}%</strong></div><div class="pb"><i style="transform:scaleX(${rv.toFixed(3)})"></i></div>`;}).join('')}</div>`;
+}
+
+function set(){
+  return `<h1>Баптаулар</h1>`
+    +`<div class="c"><div class="nm">Түс режимі</div><div class="sg" role="group" aria-label="Түс режимі">${[['auto','Жүйе'],['light','Ашық'],['dark','Қараңғы']].map(([v,l])=>`<button type="button" class="${S.theme===v?'on':''}" data-a="th" data-v="${v}" aria-pressed="${S.theme===v}">${l}</button>`).join('')}</div></div>`
+    +`<div class="c"><div class="pin-row">${sv('<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>')}<div class="nm">PIN-код</div></div><p class="sb">Трекерден шыққанда экран құлыпталады. PIN-код осы құрылғыда ғана сақталады.</p><button type="button" class="bt g" data-a="changePin">PIN-кодты өзгерту</button><button type="button" class="bt g" data-a="lock">Қазір құлыптау</button></div>`
+    +`<div class="c"><div class="nm">Еске салғыштар</div><div class="sb">Android жүйесінде еске салғыштар үшін хабарландыру жіберуге және уақытты дәл белгілеуге рұқсат бер.</div><button type="button" class="bt" data-a="perm">Рұқсат беру</button><button type="button" class="bt g" data-a="test">5 секундтан кейін тексеру</button></div>`
+    +`<div class="c"><div class="nm">Резервтік көшірме</div><div class="sb">Әдеттер мен олардың тарихын JSON файлына сақтап, кейін қалпына келтіре аласың.</div><button type="button" class="bt g" data-a="exp">Экспорттау (JSON)</button><button type="button" class="bt g" data-a="imp">Импорттау (JSON)</button></div>`
+    +`<div class="c"><button type="button" class="bt dg" style="margin:0" data-a="rst">Барлық деректерді өшіру</button></div>`;
+}
+
+function pt(a,b){
+  if(a.nodeName!==b.nodeName){a.replaceWith(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  for(const x of[...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);
+  for(const x of b.attributes)if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value);
+  kids(a,b);
+}
+function kids(a,b){
+  if(a.childNodes.length!==b.childNodes.length){a.replaceChildren(...b.childNodes);return}
+  const B=[...b.childNodes];
+  [...a.childNodes].forEach((x,i)=>pt(x,B[i]));
+}
+// Keep at most one view per tab. The live page is always the only one in
+// the document, so hidden controls cannot take focus or receive clicks.
+const views=new Map(),rowLists=new WeakMap();
+const renderers={home,habs,cal,stats,set};
+const nav=$('#nav'),navKeys=[...nav.querySelectorAll('button')];
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const motion=new WeakMap();
+function animate(el,frames,duration=170,easing='cubic-bezier(.2,.72,.22,1)'){
+  if(!el||!el.animate||reduced.matches)return;
+  motion.get(el)?.cancel();
+  motion.set(el,el.animate(frames,{duration,easing}));
+}
+function viewKey(name){
+  switch(name){
+    case 'home':return k(sel)+'-'+new Date().getHours();
+    case 'habs':return k(sel);
+    case 'cal':return k(cm);
+    case 'set':return S.theme;
+    default:return todayKey;
+  }
+}
+function invalidate(h){
+  if(h){
+    streaks.delete(h);
+    for(const name of ['home','habs','cal','stats'])if(name!==tab)views.delete(name);
+  }else{
+    views.clear();
+    streaks=new WeakMap();
+  }
+}
+function updateNav(){
+  if(nav.dataset.page===tab)return;
+  nav.dataset.page=tab;
+  nav.style.setProperty('--sel',TABS.indexOf(tab));
+  for(const b of navKeys){
+    const on=b.dataset.t===tab;
+    b.classList.toggle('on',on);
+    if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  }
+}
+for(const b of navKeys){
+  const label=document.createElement('span'),name=b.dataset.t;
+  label.textContent=name==='stats'?'Нәтиже':TL[name];
+  b.setAttribute('aria-label',name==='stats'?'Нәтиже (статистика)':TL[name]);
+  b.append(label);
+}
+function applyFilter(page,animateList=false){
+  const items=page.querySelector('.items'),tabs=page.querySelector('.tabs');
+  if(!tabs)return;
+  const list=rowLists.get(items);
+  let at=0;
+  for(const b of tabs.children){
+    const on=b.dataset.v===flt;
+    if(on)tabs.style.setProperty('--sel',at);
+    at++;
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+  }
+  const visible=flt==='all'?list:list.filter(row=>row.dataset.complete===(flt==='done'?'1':'0'));
+  if(visible.length)items.replaceChildren(...visible);
+  else items.innerHTML='<div class="c sb empty">'+(flt==='done'?'Әлі ешбір әдет белгіленбеді.':'Барлық әдет орындалды!')+'</div>';
+  if(animateList)animate(items,[{opacity:.7,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],140);
+}
+function prepareHome(page){
+  const items=page.querySelector('.items');
+  rowLists.set(items,[...items.querySelectorAll('.entry')]);
+  if(flt!=='all')applyFilter(page);
+}
+function makeView(name){
+  const el=document.createElement('main');
+  el.id='v';el.tabIndex=-1;el.dataset.page=name;
+  el.innerHTML=renderers[name]();
+  if(name==='home')prepareHome(el);
+  views.set(name,{key:viewKey(name),el});
+  return el;
+}
+function draw(an){
+  if(pinGate.locked)return;
+  const prev=$('#v'),changed=prev.dataset.page!==tab;
+  const cached=views.get(tab);
+  const next=changed&&cached?.key===viewKey(tab)?cached.el:makeView(tab);
+  if(next===cached?.el&&tab==='home'&&next.querySelector('.tabs .on')?.dataset.v!==flt)applyFilter(next);
+  prev.replaceWith(next);
+  updateNav();
+  if(an){
+    const from=TABS.indexOf(prev.dataset.page),delta=from<0?0:Math.sign(TABS.indexOf(tab)-from)*9;
+    animate(next,[{opacity:.77,transform:'translate3d('+delta+'px,0,0)'},{opacity:1,transform:'none'}],175);
+  }
+  nw=0;
+}
+// Day selection leaves the illustration, weekday controls and nav mounted.
+function selectDay(d){
+  if(tab!=='home'){sel=d;tab='home';draw(true);window.scrollTo(0,0);return}
+  if(k(d)===k(sel))return;
+  sel=d;
+  const page=$('#v'),next=document.createElement('div');
+  next.innerHTML=home(false);
+  for(const cls of ['.hd','.wk','.summary'])pt(page.querySelector(cls),next.querySelector(cls));
+  const plan=next.querySelector('.plan');
+  page.querySelector('.plan').replaceWith(plan);
+  prepareHome(page);
+  views.set('home',{key:viewKey('home'),el:page});
+  animate(plan,[{opacity:.68,transform:'translateY(5px)'},{opacity:1,transform:'none'}],155);
+}
+function updateRing(svg,p,text){
+  const arc=svg.querySelector('.rg-a');
+  arc.setAttribute('stroke-dasharray',(p*113.1).toFixed(2)+' 113.1');
+  arc.style.opacity=p?1:0;
+  svg.querySelector('text').textContent=text;
+  svg.setAttribute('aria-label','Орындалу: '+text);
+}
+function updateProgress(page){
+  const {n,total,p}=daily(sel);
+  if(tab==='habs'){
+    updateRing(page.querySelector('.tr svg'),p,n+'/'+total);
+    return;
+  }
+  const summary=page.querySelector('.summary');
+  updateRing(summary.querySelector('svg'),p,Math.round(p*100)+'%');
+  const label=summaryText(n,total,false,false);
+  summary.querySelector('h2').textContent=label.title;
+  summary.querySelector('p').textContent=label.subtitle;
+  const day=page.querySelector('.wd.on');
+  day.classList.toggle('dn',p===1);
+  day.classList.toggle('hf',p>0&&p<1);
+  day.setAttribute('aria-label',dayLabel(sel,k(sel)===todayKey,p));
+}
+function updateLog(h,dk){
+  invalidate(h);
+  st();
+  if(pinGate.locked)return;
+  if((tab!=='home'&&tab!=='habs')||dk!==k(sel)){
+    views.delete(tab);
+    draw();return;
+  }
+  const page=$('#v'),rows=tab==='home'?rowLists.get(page.querySelector('.items')):null;
+  const row=rows?rows.find(el=>+el.dataset.hid===h.id):page.querySelector('[data-hid="'+h.id+'"]');
+  const actions=row?.querySelector('.acts');
+  if(!actions){draw();return}
+  const oldDone=row.dataset.complete;
+  const before=document.activeElement;
+  const refocus=row.contains(before)&&before.dataset.a;
+  const sample=document.createElement('div');
+  sample.innerHTML=card(h,sel,tab==='habs');
+  const fresh=sample.firstElementChild;
+  // Keep the unchanged icon, title and week strip, including their layout.
+  pt(row.querySelector('.meta'),fresh.querySelector('.meta'));
+  pt(actions,fresh.querySelector('.acts'));
+  const bar=row.querySelector('.pb i');
+  if(bar)bar.style.transform=fresh.querySelector('.pb i').style.transform;
+  row.dataset.complete=fresh.dataset.complete;
+  if(oldDone!==row.dataset.complete){
+    updateProgress(page);
+    if(rows&&flt!=='all')applyFilter(page,true);
+  }
+  if(!row.isConnected)return;
+  const button=row.querySelector('[data-a=tg]');
+  if(refocus&&before!==document.activeElement){
+    (row.querySelector('[data-a="'+refocus+'"]')||button).focus({preventScroll:true});
+  }
+  animate(button,[{transform:'scale(.89)'},{transform:'scale(1.06)',offset:.55},{transform:'scale(1)'}],195);
+}
+
+function theme(){
+  const d=S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+  document.documentElement.dataset.t=d?'dark':'light';
+  const m=$('meta[name=theme-color]');if(m)m.content=d?'#221b21':'#ffecd9';
+}
+function toast(msg,undoData){
+  const t=$('#ts');clearTimeout(tt);
+  if(undoData){
+    undoCtx=undoData;
+    t.innerHTML=`<span>${esc(msg)}</span><button type="button" data-a="undo">Қайтару</button>`;
+    t.className='o act';
+    tt=setTimeout(()=>{t.className='';undoCtx=null},4200);
+  }else{
+    undoCtx=null;
+    t.textContent=msg;
+    t.className='o';
+    tt=setTimeout(()=>t.className='',2600);
+  }
+}
+
+function topModal(){
+  for(const id of['#cf','#bk','#sh']){
+    const el=$(id);if(el&&el.classList.contains('o'))return el;
+  }
+  return null;
+}
+function focusables(root){
+  return[...root.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(el=>el.offsetParent!==null);
+}
+function revealDialog(el){
+  el.classList.add('o');
+  const compact=el.id==='cf'||matchMedia('(min-width:800px)').matches;
+  const from=compact?'scale(.97)':'translateY(56px)';
+  animate(el.firstElementChild,[{transform:from},{transform:'none'}],compact?160:220);
+}
+function askConfirm(title,msg,okLabel='Растау',danger=false){
+  if(cfRes)closeConfirm(false);
+  return new Promise(res=>{
+    lfCf=document.activeElement;
+    cfRes=res;
+    const cf=$('#cf');
+    cf.innerHTML=`<div role="alertdialog" aria-modal="true" aria-labelledby="cft" aria-describedby="cfd" tabindex="-1"><h2 id="cft">${esc(title)}</h2><div id="cfd" class="sb">${esc(msg)}</div><div class="b2"><button type="button" class="bt g" data-a="cfn">Бас тарту</button><button type="button" class="bt${danger?' dg':''}" data-a="cfy">${esc(okLabel)}</button></div></div>`;
+    revealDialog(cf);
+    cf.querySelector('[data-a=cfn]').focus({preventScroll:true});
+  });
+}
+function closeConfirm(val){
+  const cf=$('#cf');if(!cf.classList.contains('o'))return;
+  cf.classList.remove('o');
+  const r=cfRes;cfRes=null;
+  if(lfCf&&lfCf.focus)lfCf.focus({preventScroll:true});
+  lfCf=null;
+  if(r)r(val);
+}
+
+function sheet(h,o){
+  const a=o&&o.act;
+  lfSh=document.activeElement;
+  dr=h?{...h,days:[...h.days],gh:{...(h.gh||{})}}:{name:'',icon:'bottle',goal:a?10:1,unit:'',days:[1,1,1,1,1,1,1],time:'',gh:{}};
+  if(o&&o.preset)Object.assign(dr,o.preset);
+  const ics=IC[dr.icon]?E:[dr.icon,...E];
+  const title=h?(dr.goal>1?'Белсенділікті өзгерту':'Әдетті өзгерту'):a?'Жаңа белсенділік':'Жаңа әдет';
+  $('#sh').innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="stt" tabindex="-1">`
+    +`<div class="sectionTitle"><h2 id="stt">${esc(title)}</h2><button type="button" class="close" data-a="close" aria-label="Жабу">${sv('<path d="M6 6l12 12M6 18 18 6"/>')}</button></div>`
+    +`<label for="n">Атауы</label><input id="n" value="${esc(dr.name)}" placeholder="Мысалы, кітап оқу" maxlength="60" autocomplete="off">`
+    +`<div class="fl" id="il">Белгі</div><div class="chips" role="group" aria-labelledby="il">${ics.map(e=>`<button type="button" class="ch${e===dr.icon?' on':''}" data-a="emo" data-e="${esc(e)}" aria-label="${esc(IN[e]||e)}" aria-pressed="${e===dr.icon}">${ico(e)}</button>`).join('')}</div>`
+    +`<label for="g">Күндік мақсат (1–999)</label><div class="r2"><input id="g" type="number" min="1" max="999" step="1" inputmode="numeric" value="${dr.goal}"><input id="u" aria-label="Өлшем бірлігі" value="${esc(dr.unit)}" placeholder="стақан, км, бет" maxlength="30"></div>`
+    +`<div class="fl" id="dl">Апта күндері</div><div class="chips" role="group" aria-labelledby="dl">${D.map((x,i)=>`<button type="button" class="ch${dr.days[i]?' on':''}" data-a="dy" data-i="${i}" aria-label="${WF[i]}" aria-pressed="${!!dr.days[i]}">${x}</button>`).join('')}</div>`
+    +`<label for="t">Еске салу уақыты</label><input id="t" type="time" value="${esc(dr.time)}">`
+    +`<button type="button" class="bt" data-a="sv">Сақтау</button>${h?'<button type="button" class="bt g" data-a="del">Жою</button>':''}</div>`;
+  revealDialog($('#sh'));
+  $('#sh>div').focus({preventScroll:true});
+}
+function cs(){
+  const el=$('#sh');if(!el.classList.contains('o'))return;
+  el.classList.remove('o');
+  if(lfSh&&lfSh.focus)lfSh.focus({preventScroll:true});
+  lfSh=null;
+}
+
+function openExport(){
+  lfBk=document.activeElement;
+  const json=JSON.stringify({...S,exportedAt:new Date().toISOString()},null,2);
+  try{
+    const blob=new Blob([json],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=`adet-backup-${k(new Date())}.json`;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(e){console.error('Экспорт файл қатесі:',e)}
+  const bk=$('#bk');
+  bk.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="bkt" tabindex="-1"><h2 id="bkt">Резервтік көшірме</h2><div class="sb">Файл жүктелмесе, төмендегі JSON мәтінін көшіріп сақта.</div><textarea id="bj" readonly aria-label="JSON резервтік көшірме">${esc(json)}</textarea><button type="button" class="bt" data-a="cpy">Мәтінді көшіру</button><button type="button" class="bt g" data-a="bclose">Жабу</button></div>`;
+  revealDialog(bk);bk.querySelector('#bj').focus({preventScroll:true});
+}
+function openImport(){
+  lfBk=document.activeElement;
+  const bk=$('#bk');
+  bk.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="bkt" tabindex="-1"><h2 id="bkt">Көшірмеден қалпына келтіру</h2><div class="sb">JSON файлын таңда немесе көшірілген мәтінді төменге қой:</div><label class="fh">JSON файлын таңдау<input type="file" id="bf" accept=".json,application/json"></label><label for="bi">Немесе JSON мәтіні</label><textarea id="bi" placeholder='{"v":1,"habits":[...],"logs":{...}}'></textarea><button type="button" class="bt" data-a="doimp">Тексеріп, импорттау</button><button type="button" class="bt g" data-a="bclose">Жабу</button></div>`;
+  bk.querySelector('#bf').addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{const bi=$('#bi');if(bi)bi.value=String(rd.result||'');toast('Файл оқылды. «Тексеріп, импорттау» бас')};
+    rd.onerror=()=>{console.error('Файл оқу қатесі');toast('Файлды оқу мүмкін болмады')};
+    rd.readAsText(f);
+  });
+  revealDialog(bk);bk.querySelector('#bi').focus({preventScroll:true});
+}
+function closeBk(){
+  const bk=$('#bk');if(!bk.classList.contains('o'))return;
+  bk.classList.remove('o');
+  if(lfBk&&lfBk.focus)lfBk.focus({preventScroll:true});
+  lfBk=null;
+}
+
+async function ensureChannel(L){
+  if(!L||typeof L.createChannel!=='function')return;
+  try{
+    await L.createChannel({
+      id:'habits',
+      name:'Әдет еске салғыштары',
+      description:'Күнделікті әдеттер туралы еске салғыштар',
+      importance:4,
+      visibility:1,
+      sound:'default',
+      vibration:true
+    });
+  }catch(e){console.error('createChannel қатесі:',e)}
+}
+async function ask(promptExact=true){
+  const L=LN();
+  if(!L)return{hasPlugin:false,display:false,exact:false,openedExact:false};
+  let display=false,exact=true,openedExact=false;
+  try{
+    const r=await L.requestPermissions();
+    display=r&&r.display==='granted';
+    await ensureChannel(L);
+    if(typeof L.checkExactNotificationSetting==='function'){
+      try{
+        const ex=await L.checkExactNotificationSetting();
+        exact=ex&&ex.exact_alarm==='granted';
+        if(!exact&&promptExact&&typeof L.changeExactNotificationSetting==='function'){
+          waitingExact=true;openedExact=true;
+          await L.changeExactNotificationSetting();
+        }
+      }catch(x){
+        waitingExact=false;openedExact=false;
+        console.error('exact alarm тексеру қатесі:',x);
+      }
+    }
+  }catch(e){console.error('ask рұқсат қатесі:',e)}
+  return{hasPlugin:true,display,exact,openedExact};
+}
+let rQ=Promise.resolve();
+function resched(){
+  rQ=rQ.then(_resched).catch(e=>console.error('resched кезегі қатесі:',e));
+  return rQ;
+}
+async function _resched(){
+  const L=LN();if(!L)return{warn:false};
+  try{
+    await ensureChannel(L);
+    const p=await L.getPending();
+    const old=(p&&Array.isArray(p.notifications)?p.notifications:[]).filter(x=>x.id!==1);
+    if(old.length)await L.cancel({notifications:old});
+    const n=[];
+    S.habits.forEach(h=>{
+      if(!h.time||!validTime(h.time))return;
+      const[hh,mm]=h.time.split(':').map(Number);
+      h.days.forEach((on,i)=>{
+        if(on)n.push({
+          id:h.id*10+i+1,
+          channelId:'habits',
+          title:'Әдет трекері',
+          body:h.name+' — уақыты келді!',
+          schedule:{on:{weekday:i===6?1:i+2,hour:hh,minute:mm},allowWhileIdle:true}
+        });
+      });
+    });
+    if(n.length){
+      const res=await L.schedule({notifications:n});
+      const hasWarn=!!(res&&(res.warning||(Array.isArray(res.notifications)&&res.notifications.some(x=>x.warning))));
+      if(hasWarn)console.warn('schedule ескертуі:',res);
+      return{warn:hasWarn};
+    }
+    return{warn:false};
+  }catch(e){
+    console.error('resched қатесі:',e);
+    return{warn:false,err:true};
+  }
+}
+
+// Local UI lock, independent of the habit database and its JSON backups.
+// Web Crypto stores a salted verifier only. It does not encrypt habit data.
+const pinGate=(()=>{
+  const KEY='adet.pin.v1', LENGTH=4, LIMIT=5, PAUSE=30000;
+  const root=$('#pin'),app=$('#tracker'),pad=$('#pinPad'),dots=$('#pinDots');
+  const title=$('#pinTitle'),msg=$('#pinMsg'),again=$('#pinAgain'),cancel=$('#pinCancel'),retry=$('#pinRetry');
+  let mode,changing=false,entry='',first='',busy=false,verifier=null;
+  let revision=0,timer=0,started=false,scrollPos=0,previousFocus=null;
+
+  $('#pinSky').innerHTML=landscape().replace(/id="(sky|water|halo)"/g,'id="pin-$1"')
+    .replace(/url\(#(sky|water|halo)\)/g,'url(#pin-$1)');
+  pad.innerHTML=[1,2,3,4,5,6,7,8,9,0].map(n=>
+    `<button type="button" data-key="${n}">${n}</button>`).join('')+
+    `<button type="button" data-key="erase" aria-label="Соңғы цифрды өшіру">${sv('<path d="M9 5h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-7-7 7-7zM12 9l6 6M18 9l-6 6"/>')}</button>`;
+
+  function read(){
+    const value=localStorage.getItem(KEY);
+    if(value===null)return null;
+    const p=JSON.parse(value);
+    if(!p||p.v!==1||typeof p.salt!=='string'||atob(p.salt).length!==16||
+       typeof p.hash!=='string'||atob(p.hash).length!==32||
+       !Number.isInteger(p.misses)||p.misses<0||p.misses>=LIMIT||
+       !Number.isSafeInteger(p.until)||p.until<0)throw new Error('PIN record unavailable');
+    return p;
+  }
+  function persist(record){
+    localStorage.setItem(KEY,JSON.stringify(record));
+    verifier=record;
+  }
+  const encode=bytes=>btoa(String.fromCharCode(...bytes));
+  async function derive(code,salt){
+    const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);
+    const bits=await crypto.subtle.deriveBits({
+      name:'PBKDF2',salt:Uint8Array.from(atob(salt),c=>c.charCodeAt(0)),
+      hash:'SHA-256',iterations:600000
+    },material,256);
+    return encode(new Uint8Array(bits));
+  }
+  function mark(){
+    [...dots.children].forEach((el,i)=>el.classList.toggle('lit',i<entry.length));
+    dots.setAttribute('aria-label',`Енгізілген цифрлар саны ${entry.length} / ${LENGTH}`);
+  }
+  function say(text,error=false){
+    msg.classList.toggle('error',error);
+    msg.textContent=text;
+    dots.classList.toggle('shake',error);
+  }
+  const prompts={
+    create:['PIN-код орнат','Осы құрылғыға 4 таңбалы код ойлап тап.'],
+    confirm:['PIN-кодты раста','Сол төрт цифрды қайта енгіз.'],
+    unlock:['PIN-кодты енгіз','Трекерді ашу үшін 4 цифрды енгіз.'],
+    verify:['Қазіргі PIN-код','Өзгерту үшін қазіргі кодты енгіз.'],
+    change:['Жаңа PIN-код','4 таңбалы жаңа код енгіз.']
+  };
+  let statusTimer=0;
+  function stopChecking(){
+    clearTimeout(statusTimer);
+    msg.classList.remove('checking');
+    root.removeAttribute('aria-busy');
+  }
+  function stage(next,error=''){
+    stopChecking();
+    mode=next;entry='';busy=false;mark();
+    if(mode!=='confirm')first='';
+    title.textContent=prompts[mode][0];
+    again.hidden=mode!=='confirm';
+    cancel.hidden=!changing;
+    retry.hidden=true;
+    pad.hidden=dots.hidden=false;
+    pad.removeAttribute('aria-disabled');
+    say(error||prompts[mode][1],!!error);
+    title.focus({preventScroll:true});
+  }
+  function blocked(text){
+    stopChecking();
+    clearTimeout(timer);busy=true;first=entry='';mark();
+    title.textContent='PIN-код қолжетімсіз';
+    pad.hidden=dots.hidden=again.hidden=cancel.hidden=true;
+    retry.hidden=false;
+    say(text,true);
+  }
+  function countdown(){
+    clearTimeout(timer);
+    const seconds=Math.ceil((verifier.until-Date.now())/1000);
+    if(seconds<=0){stage(mode);return}
+    busy=true;
+    pad.setAttribute('aria-disabled','true');
+    msg.classList.add('error');
+    msg.textContent=`Код 5 рет қате енгізілді. ${seconds} секунд күте тұр.`;
+    timer=setTimeout(countdown,1000);
+  }
+  function show(edit=false){
+    revision++;clearTimeout(timer);
+    if(root.hidden){
+      scrollPos=window.scrollY;
+      previousFocus=document.activeElement;
+      previousFocus?.blur();
+    }
+    app.inert=true;app.hidden=true;root.hidden=false;
+    window.scrollTo(0,0);
+    changing=edit;
+    if(!window.crypto?.subtle){
+      blocked('Файлды заманауи браузерде немесе HTTPS арқылы аш.');return;
+    }
+    try{
+      verifier=read();
+      changing=edit&&!!verifier;
+      stage(!verifier?'create':changing?'verify':'unlock');
+      if(verifier&&verifier.until>Date.now())countdown();
+    }catch{
+      blocked('PIN-кодты оқу мүмкін болмады. Браузерде дерек сақтауға рұқсат беріп, қайталап көр.');
+    }
+  }
+  function enter(){
+    stopChecking();
+    clearTimeout(timer);revision++;
+    changing=false;busy=false;entry=first='';mark();
+    root.hidden=true;app.hidden=false;app.inert=false;
+    if(!started){
+      started=true;
+      S=load();theme();checkToday();
+      if(!$('#v').dataset.page)draw(true);
+      resched();
+      if(corruptLoad)toast('Сақталған дерек оқылмады');
+    }else{
+      checkToday();
+      window.scrollTo(0,scrollPos);
+    }
+    const focus=previousFocus?.isConnected&&previousFocus!==document.body?previousFocus:topModal()?.firstElementChild||$('#v');
+    focus?.focus({preventScroll:true});
+    previousFocus=null;
+  }
+  function back(){
+    if(changing){enter();return true}
+    if(mode==='confirm'&&!busy){stage('create');return true}
+    return false;
+  }
+  async function submit(){
+    if(mode==='create'||mode==='change'){
+      first=entry;stage('confirm');return;
+    }
+    const saving=mode==='confirm';
+    if(saving&&entry!==first){
+      stage(changing?'change':'create','Кодтар сәйкес келмеді. Қайта енгіз.');return;
+    }
+    const ticket=revision;
+    busy=true;
+    root.setAttribute('aria-busy','true');
+    statusTimer=setTimeout(()=>{
+      if(ticket!==revision)return;
+      msg.classList.add('checking');
+      say(saving?'PIN-код сақталуда…':'PIN-код тексерілуде…');
+    },110);
+    try{
+      const salt=saving?encode(crypto.getRandomValues(new Uint8Array(16))):verifier.salt;
+      const hash=await derive(entry,salt);
+      if(ticket!==revision)return;
+      const current=read();
+      if(JSON.stringify(current)!==JSON.stringify(verifier)){show();return}
+      if(saving){
+        persist({v:1,salt,hash,misses:0,until:0});
+        const changed=changing;enter();
+        toast(changed?'PIN-код өзгертілді':'PIN-код орнатылды');
+      }else if(hash===verifier.hash){
+        if(verifier.misses||verifier.until)persist({...verifier,misses:0,until:0});
+        if(changing)stage('change');else enter();
+      }else{
+        const misses=verifier.misses+1,wait=misses>=LIMIT;
+        persist({...verifier,misses:wait?0:misses,until:wait?Date.now()+PAUSE:0});
+        stage(mode,'PIN-код қате. Қалған мүмкіндік саны — '+(LIMIT-misses)+'.');
+        if(wait)countdown();
+      }
+    }catch{
+      if(ticket===revision)blocked('PIN-кодты тексеру немесе сақтау мүмкін болмады. Қайта көр.');
+    }
+  }
+  function key(value){
+    if(root.hidden||busy)return;
+    if(value==='erase')entry=entry.slice(0,-1);
+    else if(/^[0-9]$/.test(value))entry+=value;
+    else return;
+    if(msg.classList.contains('error'))say(prompts[mode][1]);
+    mark();
+    if(entry.length===LENGTH)submit();
+  }
+  pad.addEventListener('click',e=>key(e.target.closest('button')?.dataset.key));
+  again.addEventListener('click',()=>{if(!busy)stage(changing?'change':'create')});
+  cancel.addEventListener('click',()=>{if(changing)enter()});
+  retry.addEventListener('click',()=>show());
+  document.addEventListener('keydown',e=>{
+    if(root.hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!/^[0-9]$/.test(e.key)&&!['Backspace','Escape'].includes(e.key))return;
+    e.preventDefault();
+    if(e.repeat)return;
+    if(e.key==='Escape')back();else key(e.key==='Backspace'?'erase':e.key);
+  });
+  window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)show()});
+  window.addEventListener('pagehide',()=>show());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)show()});
+  window.Capacitor?.Plugins?.App?.addListener('appStateChange',state=>{
+    if(!state.isActive)show();
+  });
+  return {show,back,get locked(){return !root.hidden}};
+})();
+
+const A={
+  lock:()=>pinGate.show(),
+  changePin:()=>pinGate.show(true),
+  tab:d=>{
+    const scrollTop=window.scrollY>0;
+    if(tab===d.t&&tab==='home'){
+      if(k(sel)!==todayKey){flt='all';selectDay(parseKey(todayKey))}
+      else if(flt!=='all'){flt='all';applyFilter($('#v'),true)}
+    }
+    else if(tab!==d.t){tab=d.t;draw(true)}
+    if(scrollTop)window.scrollTo(0,0);
+  },
+  pick:()=>{cm=new Date(sel.getFullYear(),sel.getMonth(),1);A.tab({t:'cal'})},
+  suggest:d=>sheet(null,{preset:suggestions[+d.i]}),
+  close:()=>cs(),
+  flt:d=>{if(flt!==d.v){flt=d.v;applyFilter($('#v'),true)}},
+  bell:()=>A.perm(),
+  new:()=>sheet(),
+  newa:()=>sheet(null,{act:1}),
+  edit:d=>{const h=S.habits.find(x=>x.id==d.id);if(h)sheet(h)},
+  cl:(d,e)=>{if(e.target.id==='sh')cs()},
+  bcl:(d,e)=>{if(e.target.id==='bk')closeBk()},
+  bclose:()=>closeBk(),
+  ccl:(d,e)=>{if(e.target.id==='cf')closeConfirm(false)},
+  cfy:()=>closeConfirm(true),
+  cfn:()=>closeConfirm(false),
+  day:d=>{
+    if(!validDate(d.d))return;
+    selectDay(parseKey(d.d));
+  },
+  tg:d=>{
+    const tk=k(new Date()),sk=k(sel);
+    if(sk>tk)return toast('Болашақ күнді белгілеуге болмайды');
+    const h=S.habits.find(x=>x.id==d.id);if(!h||!sch(h,sel))return;
+    const g=goalAt(h,sk),l=S.logs[sk]||(S.logs[sk]={}),c=l[h.id]||0;
+    const nx=g===1?(c?0:1):(c>=g?0:c+1);
+    if(nx===0){
+      delete l[h.id];
+      if(!Object.keys(l).length)delete S.logs[sk];
+      updateLog(h,sk);
+      toast(g===1?'Белгі алынып тасталды':'Санақ 0-ге түсті',{id:h.id,dk:sk,prev:c});
+    }else{
+      l[h.id]=nx;
+      updateLog(h,sk);
+    }
+  },
+  dec:d=>{
+    const tk=k(new Date()),sk=k(sel);
+    if(sk>tk)return toast('Болашақ күнді өзгертуге болмайды');
+    const h=S.habits.find(x=>x.id==d.id);if(!h||!sch(h,sel))return;
+    const l=S.logs[sk];if(!l)return;
+    const c=l[h.id]||0;if(c<=0)return;
+    if(c===1){delete l[h.id];if(!Object.keys(l).length)delete S.logs[sk]}
+    else l[h.id]=c-1;
+    updateLog(h,sk);
+  },
+  undo:()=>{
+    if(!undoCtx)return;
+    const{id,dk,prev}=undoCtx;
+    if(!S.habits.some(h=>h.id===id)||!validDate(dk))return;
+    if(!S.logs[dk])S.logs[dk]={};
+    S.logs[dk][id]=prev;
+    updateLog(S.habits.find(h=>h.id===id),dk);toast('Қайтарылды ✅');
+  },
+  emo:d=>{
+    dr.icon=d.e;
+    document.querySelectorAll('[data-a=emo]').forEach(x=>{
+      const on=x.dataset.e===dr.icon;
+      x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on));
+    });
+  },
+  dy:(d,e)=>{
+    const i=+d.i;dr.days[i]=dr.days[i]?0:1;
+    const bt=e.target.closest('.ch');
+    bt.classList.toggle('on',!!dr.days[i]);
+    bt.setAttribute('aria-pressed',String(!!dr.days[i]));
+  },
+  sv:async()=>{
+    const n=$('#n').value.trim().slice(0,60);
+    if(!n){toast('Әдет атауын жаз');return $('#n').focus()}
+    const rawG=$('#g').value.trim(),numG=Number(rawG);
+    if(!rawG||!Number.isInteger(numG)||numG<1||numG>999){
+      toast('Мақсат 1–999 аралығындағы бүтін сан болуы керек');
+      return $('#g').focus();
+    }
+    const u=$('#u').value.trim().slice(0,30);
+    const tVal=$('#t').value.trim();
+    if(tVal&&!validTime(tVal)){toast('Уақыт форматы дұрыс емес');return $('#t').focus()}
+    const tk=k(new Date()),sk=k(sel);
+    const cur=dr,isNew=!cur.id;
+    let timeChanged=!!tVal;
+    cur.name=n;cur.goal=numG;cur.unit=u;cur.time=tVal;
+    if(!cur.days.some(Boolean))cur.days=[1,1,1,1,1,1,1];
+    if(cur.id){
+      const idx=S.habits.findIndex(x=>x.id===cur.id);
+      if(idx>=0){
+        const old=S.habits[idx];
+        timeChanged=!!tVal&&tVal!==old.time;
+        const gh={...(old.gh||{})};
+        if(old.goal!==cur.goal){
+          if(!Object.keys(gh).length&&old.c<tk)gh[old.c]=old.goal;
+          gh[tk]=cur.goal;
+        }
+        cur.gh=gh;S.habits[idx]=cur;
+      }else{
+        cur.id=S.seq++;cur.c=sk<=tk?sk:tk;cur.gh={[cur.c]:cur.goal};S.habits.push(cur);
+      }
+    }else{
+      cur.id=S.seq++;cur.c=sk<=tk?sk:tk;cur.gh={[cur.c]:cur.goal};S.habits.push(cur);
+    }
+    if(isNew)flt='all';
+    nw=cur.id;invalidate();st();cs();draw();
+    if(tVal){
+      const pr=await ask(timeChanged);
+      if(pr.hasPlugin&&!pr.display)toast('Ескерту: хабарландыру рұқсаты жоқ, еске салғыш шықпайды');
+      else if(pr.hasPlugin&&!pr.exact&&!pr.openedExact)toast('Дәл уақыт рұқсаты өшірулі — еске салғыш кешігуі мүмкін');
+    }
+    const rr=await resched();
+    if(rr&&rr.warn)toast('Жүйе еске салғышты дәл емес режимге ауыстырды');
+  },
+  del:async()=>{
+    const targetId=dr?dr.id:null;
+    const ok=await askConfirm('Әдетті жою','Бұл әдет пен оның барлық тарихы өшіріледі.','Жою',true);
+    if(!ok||targetId===null)return;
+    S.habits=S.habits.filter(x=>x.id!==targetId);
+    for(const dk of Object.keys(S.logs)){
+      delete S.logs[dk][targetId];
+      if(!Object.keys(S.logs[dk]).length)delete S.logs[dk];
+    }
+    invalidate();st();cs();draw();await resched();
+    toast('Әдет жойылды');
+  },
+  cm:d=>{cm=new Date(cm.getFullYear(),cm.getMonth()+ +d.n,1);draw(true)},
+  th:d=>{
+    if(S.theme===d.v)return;
+    S.theme=d.v;st();theme();
+    for(const key of document.querySelectorAll('[data-a=th]')){
+      const on=key.dataset.v===S.theme;
+      key.classList.toggle('on',on);
+      key.setAttribute('aria-pressed',String(on));
+    }
+    views.get('set').key=S.theme;
+  },
+  perm:async()=>{
+    const pr=await ask(true);
+    if(!pr.hasPlugin)return toast('Хабарландыру APK ішінде ғана жұмыс істейді');
+    if(!pr.display)return toast('Рұқсат берілмеді. Телефон баптауларынан қосып көр');
+    if(pr.exact)toast('Рұқсат берілді ✅');
+    else if(!pr.openedExact)toast('Хабарландыру қосулы, бірақ дәл уақыт рұқсаты өшірулі');
+  },
+  test:async()=>{
+    const L=LN();
+    if(!L)return toast('Хабарландыру APK ішінде ғана жұмыс істейді');
+    const pr=await ask(false);
+    if(!pr.display)return toast('Алдымен хабарландыру рұқсатын бер');
+    try{
+      const res=await L.schedule({notifications:[{id:1,channelId:'habits',title:'Әдет трекері',body:'Тест: еске салғыш жұмыс істеп тұр ✅',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});
+      const warn=res&&(res.warning||(Array.isArray(res.notifications)&&res.notifications.some(x=>x.warning)));
+      toast(warn?'Тест жоспарланды (дәл емес режимде келуі мүмкін)':'Тест хабарландыру 5 секундта келеді ✅');
+    }catch(e){
+      console.error('test хабарландыру қатесі:',e);
+      toast('Тест хабарландыруды жоспарлау сәтсіз болды');
+    }
+  },
+  exp:()=>openExport(),
+  imp:()=>openImport(),
+  cpy:async()=>{
+    const bj=$('#bj');if(!bj)return;
+    try{await navigator.clipboard.writeText(bj.value);toast('Көшірілді ✅')}
+    catch(e){
+      try{bj.select();document.execCommand('copy');toast('Көшірілді ✅')}
+      catch(e2){console.error('Көшіру қатесі:',e2);toast('Мәтінді қолмен таңдап көшір')}
+    }
+  },
+  doimp:async()=>{
+    const bi=$('#bi');if(!bi)return;
+    const rawText=bi.value.trim();
+    if(!rawText)return toast('JSON мәтінін енгіз немесе файл таңда');
+    let parsed;
+    try{parsed=JSON.parse(rawText)}
+    catch(e){return toast('JSON форматы қате')}
+    if(!parsed||typeof parsed!=='object'||!Array.isArray(parsed.habits))return toast('Файлда habits тізімі табылмады');
+    const next=normalize(parsed);
+    const ok=await askConfirm('Көшірмеден импорттау',`Қазіргі деректер өшіріліп, ${next.habits.length} әдет пен ${Object.keys(next.logs).length} күн тарихы жазылады.`,'Импорттау',true);
+    if(!ok)return;
+    S=next;invalidate();st();theme();closeBk();draw(true);await resched();
+    toast('Деректер қалпына келтірілді ✅');
+  },
+  rst:async()=>{
+    const ok=await askConfirm('Деректерді өшіру','Барлық әдеттер мен тарих өшіріледі. Жалғастырасың ба?','Өшіру',true);
+    if(!ok)return;
+    S={v:1,habits:[],logs:{},theme:S.theme,seq:1};
+    invalidate();st();draw(true);await resched();
+    toast('Барлық дерек өшірілді');
+  }
+};
+
+// During a drag only the lens follows the finger. Switch views on release.
+function enableNavDrag(){
+  let drag=null,frame=0;
+  function renderDrag(){
+    frame=0;
+    if(!drag)return;
+    nav.style.setProperty('--drag',drag.pos);
+    if(drag.painted===drag.index)return;
+    navKeys[drag.painted]?.classList.remove('over');
+    navKeys[drag.index].classList.add('over');
+    drag.painted=drag.index;
+  }
+  function moveTo(x){
+    const value=(x-drag.left)/drag.width-.5;
+    drag.pos=Math.min(navKeys.length-1,Math.max(0,value));
+    drag.index=Math.round(drag.pos);
+  }
+  nav.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||pinGate.locked)return;
+    const rect=navKeys[0].getBoundingClientRect();
+    drag={id:e.pointerId,start:e.clientX,left:rect.left,width:rect.width,index:null};
+  });
+  nav.addEventListener('pointermove',e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    if(drag.index===null){
+      if(Math.abs(e.clientX-drag.start)<6)return;
+      nav.setPointerCapture(e.pointerId);
+      nav.classList.add('drag');
+    }
+    moveTo(e.clientX);
+    if(!frame)frame=requestAnimationFrame(renderDrag);
+  },{passive:true});
+  function finish(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    if(frame){cancelAnimationFrame(frame);frame=0}
+    if(drag.index===null){drag=null;return}
+    const released=e.type==='pointerup'&&!pinGate.locked;
+    if(released)moveTo(e.clientX);
+    const target=TABS[drag.index];
+    navKeys[drag.painted]?.classList.remove('over');
+    drag=null;
+    nav.classList.remove('drag');
+    nav.style.removeProperty('--drag');
+    if(released&&target!==tab)A.tab({t:target});
+  }
+  window.addEventListener('pointerup',finish);
+  window.addEventListener('pointercancel',finish);
+  nav.addEventListener('lostpointercapture',e=>{if(e.target===nav)finish(e)});
+}
+enableNavDrag();
+document.addEventListener('click',e=>{
+  if(pinGate.locked)return;
+  const t=e.target.closest('[data-a]');
+  if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset,e);
+});
+document.addEventListener('keydown',e=>{
+  if(pinGate.locked)return;
+  const m=topModal();
+  if(e.key==='Escape'&&m){
+    e.preventDefault();
+    if(m.id==='cf')closeConfirm(false);
+    else if(m.id==='bk')closeBk();
+    else cs();
+    return;
+  }
+  if(e.key==='Tab'&&m){
+    const fs=focusables(m);if(!fs.length){e.preventDefault();return}
+    const first=fs[0],last=fs[fs.length-1];
+    if(e.shiftKey&&(document.activeElement===first||!m.contains(document.activeElement))){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&(document.activeElement===last||!m.contains(document.activeElement))){e.preventDefault();first.focus()}
+  }
+});
+
+function checkToday(){
+  if(pinGate.locked)return;
+  const nt=k(new Date());
+  if(nt!==todayKey){
+    const prev=todayKey;todayKey=nt;
+    if(k(sel)===prev)sel=parseKey(nt);
+    invalidate();
+    draw(true);
+  }
+}
+document.addEventListener('visibilitychange',async()=>{
+  if(document.hidden)return;
+  checkToday();
+  if(waitingExact){
+    waitingExact=false;
+    const L=LN();
+    if(L&&typeof L.checkExactNotificationSetting==='function'){
+      try{
+        const ex=await L.checkExactNotificationSetting();
+        if(ex&&ex.exact_alarm==='granted')toast('Дәл уақыт рұқсаты қосылды ✅');
+        else toast('Дәл уақыт рұқсаты берілмеді — еске салғыш кешігуі мүмкін');
+        await resched();
+      }catch(e){console.error('visibility exact тексеру қатесі:',e)}
+    }
+  }
+});
+window.addEventListener('focus',checkToday);
+
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+
+pinGate.show();
+</script>
+<script>
+(function () {
+  let lastBackTime = 0;
+
+  function showExitHint() {
+    let hint = document.getElementById('back-exit-hint');
+    if (!hint) {
+      hint = document.createElement('div');
+      hint.id = 'back-exit-hint';
+      hint.textContent = 'Шығу үшін тағы бір рет артқа сырғытыңыз';
+      hint.style.cssText =
+        'position:fixed;left:50%;bottom:32px;transform:translateX(-50%);' +
+        'background:rgba(0,0,0,0.82);color:#fff;padding:10px 18px;' +
+        'border-radius:999px;font-size:14px;z-index:99999;' +
+        'pointer-events:none;white-space:nowrap;transition:opacity 0.2s;';
+      document.body.appendChild(hint);
+    }
+    hint.style.opacity = '1';
+    clearTimeout(hint._timer);
+    hint._timer = setTimeout(function () { hint.style.opacity = '0'; }, 1800);
+  }
+
+  function initBackButton() {
+    const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (!capApp || typeof capApp.addListener !== 'function') return;
+
+    capApp.addListener('backButton', function (event) {
+      if(pinGate.locked){
+        if(!pinGate.back())capApp.minimizeApp?.();
+        lastBackTime=0;return;
+      }
+      const modal=topModal();
+      if(modal){
+        if(modal.id==='cf')closeConfirm(false);
+        else if(modal.id==='bk')closeBk();
+        else cs();
+        lastBackTime=0;
+        return;
+      }
+      if(tab!=='home'){A.tab({t:'home'});lastBackTime=0;return}
+      if (event && event.canGoBack) {
+        window.history.back();
+        return;
+      }
+      // 2) Басты экранда: бір рет сырғытса ескерту шығады, 2 секунд ішінде қайталаса жабылады
+      const now = Date.now();
+      if (now - lastBackTime < 2000) {
+        capApp.exitApp();
+      } else {
+        lastBackTime = now;
+        showExitHint();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBackButton);
+  } else {
+    initBackButton();
+  }
+})();
+</script>
+</body>
+</html> content="#ffecd9">
 <title>Әдет трекері</title>
 <script>
 (function(){
