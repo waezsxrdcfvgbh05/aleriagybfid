@@ -42,3 +42,72 @@ jobs:
 
           res_dir = "android/app/src/main/res"
           if not os.path.exists("icon.png.jpeg"):
+              raise FileNotFoundError("Репозиторийдің басты бетінен icon.png табылмады!")
+
+          for f in glob.glob(f"{res_dir}/mipmap-*/ic_launcher*"):
+              os.remove(f)
+
+          src = Image.open("icon.png.jpeg").convert("RGBA")
+          transparent_bg = src.getpixel((0, 0))[3] < 250
+          bg_color = (255, 255, 255, 255) if transparent_bg else src.getpixel((0, 0))
+
+          densities = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+
+          for folder, (legacy_sz, adapt_sz) in densities.items():
+              out = os.path.join(res_dir, folder)
+              os.makedirs(out, exist_ok=True)
+
+              if transparent_bg:
+                  base = Image.new("RGBA", (legacy_sz, legacy_sz), bg_color)
+                  fit_l = ImageOps.contain(src, (legacy_sz, legacy_sz), Image.Resampling.LANCZOS)
+                  base.alpha_composite(fit_l, ((legacy_sz - fit_l.width) // 2, (legacy_sz - fit_l.height) // 2))
+                  fg = Image.new("RGBA", (adapt_sz, adapt_sz), (0, 0, 0, 0))
+                  inner = int(adapt_sz * 0.66)
+                  fit_fg = ImageOps.contain(src, (inner, inner), Image.Resampling.LANCZOS)
+                  fg.alpha_composite(fit_fg, ((adapt_sz - fit_fg.width) // 2, (adapt_sz - fit_fg.height) // 2))
+              else:
+                  base = ImageOps.fit(src, (legacy_sz, legacy_sz), Image.Resampling.LANCZOS)
+                  fg = ImageOps.fit(src, (adapt_sz, adapt_sz), Image.Resampling.LANCZOS)
+
+              base.save(os.path.join(out, "ic_launcher.png"))
+
+              mask = Image.new("L", (legacy_sz, legacy_sz), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, legacy_sz - 1, legacy_sz - 1), fill=255)
+              rnd = Image.new("RGBA", (legacy_sz, legacy_sz), (0, 0, 0, 0))
+              rnd.paste(base, (0, 0), mask)
+              rnd.save(os.path.join(out, "ic_launcher_round.png"))
+
+              fg.save(os.path.join(out, "ic_launcher_foreground.png"))
+              Image.new("RGBA", (adapt_sz, adapt_sz), bg_color).save(os.path.join(out, "ic_launcher_background.png"))
+
+          xml_dir = os.path.join(res_dir, "mipmap-anydpi-v26")
+          os.makedirs(xml_dir, exist_ok=True)
+          adaptive_xml = (
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+              '    <background android:drawable="@mipmap/ic_launcher_background"/>\n'
+              '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+              '</adaptive-icon>\n'
+          )
+          for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+              with open(os.path.join(xml_dir, name), "w", encoding="utf-8") as f:
+                  f.write(adaptive_xml)
+          EOF
+
+      - name: Debug APK жинау
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK файлын жүктеуге шығару
+        uses: actions/upload-artifact@v7
+        with:
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          archive: false
